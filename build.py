@@ -119,7 +119,7 @@ h2{{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-
 footer{{color:var(--muted);font-size:13px;margin-top:32px}}
 </style></head><body>
 <h1>Admin surface changes</h1>
-<p class="sub">Timelock queues, upgrades, role grants, Safe signer changes and queued Safe transactions on major protocols across Ethereum, Arbitrum, Optimism and Base, as they happen. Polled hourly by <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> on a free GitHub Actions runner. <a href="report.html">Report: who controls 36 DeFi protocols</a> · <a href="digest/">Monthly digest</a> · <a href="activity.html">Three months of admin activity</a> · <a href="transparency.html">Control surface at a glance</a> · <a href="disclosures.html">Control disclosures</a> · <a href="diamonds.html">Who can upgrade your diamond?</a> · <a href="blog/">Blog</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/imal1ice/admin-feed">source and config</a> · <a href="work.html">About and contact</a></p>"""]
+<p class="sub">Timelock queues, upgrades, role grants, Safe signer changes and queued Safe transactions on major protocols across Ethereum, Arbitrum, Optimism and Base. Polled by <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> on a free GitHub Actions runner, on an hourly schedule that GitHub runs when it has capacity: an event can appear here some hours after it happens, and none is skipped, because each run continues from the last block read. <a href="report.html">Report: who controls 36 DeFi protocols</a> · <a href="digest/">Monthly digest</a> · <a href="activity.html">Three months of admin activity</a> · <a href="transparency.html">Control surface at a glance</a> · <a href="disclosures.html">Control disclosures</a> · <a href="diamonds.html">Who can upgrade your diamond?</a> · <a href="blog/">Blog</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/imal1ice/admin-feed">source and config</a> · <a href="work.html">About and contact</a></p>"""]
     if not rows:
         parts.append("<p>No changes recorded yet. The feed started on " + gen + ".</p>")
     for day, items in by_day.items():
@@ -359,7 +359,7 @@ footer{color:var(--muted);font-size:13px;margin-top:32px}
 <tr><th>Protocol</th><th>Governance timelock delay</th><th>Last admin change observed</th></tr>
 %%GOV%%
 </table>
-<p class="sub">The last column updates hourly from the live feed; a dash means no admin event on these contracts since the feed began (30 Jul 2026) — a long quiet period is itself information. Protocols whose changes pass through on-chain voting rather than a single fixed timelock (e.g. Curve, Balancer, Lido's dual governance, Sky) are not one number, so they are omitted here rather than reduced to one.</p>
+<p class="sub">The last column updates with each poll of the live feed; a dash means no admin event on these contracts since the feed began (30 Jul 2026) — a long quiet period is itself information. Protocols whose changes pass through on-chain voting rather than a single fixed timelock (e.g. Curve, Balancer, Lido's dual governance, Sky) are not one number, so they are omitted here rather than reduced to one.</p>
 
 <h2>Method</h2>
 <p>Each core-contract row is <code>ownerwatch probe &lt;governance-entry&gt; --rpc &lt;rpc&gt; --json</code>, walking owners, proxy admins and roles to the controller that can change the contract, and reading any timelock delay on the way. The governance delays are read the same way from the registry's timelock contracts; the last-change column is the latest event on those contracts in the live feed. The generator is <a href="https://github.com/imal1ice/admin-feed/blob/main/transparency_gen.py">transparency_gen.py</a>. Nothing is sent on-chain.</p>
@@ -739,7 +739,7 @@ def render_digests(rows: list[dict], today: str | None = None) -> dict:
                    f'<td class="n">{d["safesWithSignerChanges"]}</td><td class="n">{t["executed"]}</td>'
                    f'<td class="n">{t["queuedOrProposed"]}</td><td class="n">{t["cancelled"]}</td></tr>')
     idx.append("</table><p>Months before November 2026 were read from chain history when the watch list was assembled in late October 2026; "
-               "later months are recorded as they happen. Queued Safe transactions come from the Safe Transaction Service and are only seen live, "
+               "later months are recorded by the poller as it runs. Queued Safe transactions come from the Safe Transaction Service and are only seen live, "
                "so they are absent from the months read from history.</p>"
                '<footer><a href="../">Live feed</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../blog/">Blog</a>. '
                'Read from the chain with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>.</footer></body></html>')

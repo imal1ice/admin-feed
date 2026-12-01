@@ -16,7 +16,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 <h1>Three months of DeFi admin activity, read from the chain</h1>
 <p class="sub">imal1ice · November 2026 · <a href="./">admin-feed</a></p>
 
-<p>The <a href="./">admin-feed</a> watches the control contracts of major DeFi protocols — their timelocks, governors, treasuries and owner multisigs — and records every admin-surface event the block it happens. Between 2026-07-30 and 2026-11-02 it logged <b>664</b> such events across Ethereum, Arbitrum, Optimism and Base. This is what moved. Every figure here is a count of on-chain events, each linked to its transaction in the feed; it is a transparency view, not a judgement.</p>
+<p>The <a href="./">admin-feed</a> watches the control contracts of major DeFi protocols — their timelocks, governors, treasuries and owner multisigs — and records every admin-surface event with the block it happened in. Between 2026-07-30 and 2026-11-02 it logged <b>664</b> such events across Ethereum, Arbitrum, Optimism and Base. This is what moved. Every figure here is a count of on-chain events, each linked to its transaction in the feed; it is a transparency view, not a judgement.</p>
 
 <div class="stats">
 <div class="stat"><b>664</b><span>admin-surface events recorded</span></div>
@@ -54,7 +54,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 </ul>
 
 <h2>How this was read</h2>
-<p>Every event is decoded from public chain state with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> and recorded by the <a href="./">admin-feed</a>, which runs hourly and publishes an <a href="./feed.xml">RSS feed</a>. The catalog of what it watches, and how each event is decoded, is in the <a href="./control/methodology.html">methodology</a>. Nothing here is private: every number is a public on-chain event you can open in a block explorer from the feed.</p>
+<p>Every event is decoded from public chain state with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> and recorded by the <a href="./">admin-feed</a>, which runs on a schedule and publishes an <a href="./feed.xml">RSS feed</a>. The catalog of what it watches, and how each event is decoded, is in the <a href="./control/methodology.html">methodology</a>. Nothing here is private: every number is a public on-chain event you can open in a block explorer from the feed.</p>
 
 <footer>Read from the chain with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>. The feed and its methodology are public. imal1ice, November 2026.</footer>
 </body></html>

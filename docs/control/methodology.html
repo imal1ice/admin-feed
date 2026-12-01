@@ -12,7 +12,7 @@ a{color:inherit} code{font-size:14px} li{margin:4px 0}
 
 <h2>What is counted</h2>
 <p>For each protocol, the governance contracts that decide over it on Ethereum mainnet: timelocks, governors, voting apps, executors and the Safes named in the protocol's own address registry. The list, with each address's source and the day watching started, is <a href="https://github.com/imal1ice/admin-feed/blob/main/control/protocols.json">control/protocols.json</a>. It follows the governance systems mapped in <a href="https://github.com/cp0x-org/defi-dna/tree/main/adapters/metrics/governance">defi-dna's governance metric</a>, and every address was re-read on-chain before it was added.</p>
-<p>The headline reports two counts over the last 90 days, recomputed every hour:</p>
+<p>The headline reports two counts over the last 90 days, recomputed at every poll:</p>
 <ul>
 <li><strong>Control changes</strong>: events that change who controls a contract or how. Ownership transfers, role grants and revocations, proxy upgrades and admin changes, timelock delay changes, governor parameter and timelock changes, Aragon permission and app changes, Safe signer, threshold, module and guard changes, the admin setters of Aave and Morpho, Lido's Dual Governance and timelock configuration, Rocket Pool contract upgrades, CoW solver allow-list changes, Gearbox ACL admins and 0x Settler deployments. Each event counts once.</li>
 <li><strong>Governance executions</strong>: a governance decision taking effect. Executed timelock calls, executed proposals (including Lido's timelock and Rocket Pool's DAOs), executed Aragon votes, executed Aave payloads and Sky spells executed through the pause. Counted once per transaction, because one proposal usually emits several of these events.</li>
