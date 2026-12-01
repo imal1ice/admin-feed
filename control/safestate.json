@@ -1,0 +1,132 @@
+{
+"ethereum:0x0EFcCBb9E2C09Ea29551879bd9Da32362b32fc89:25947848": {
+"before": [
+5,
+7
+],
+"after": [
+5,
+7
+]
+},
+"ethereum:0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7:26197971": {
+"before": [
+3,
+8
+],
+"after": [
+3,
+6
+]
+},
+"ethereum:0x467947EE34aF926cF1DCac093870f613C96B1E0c:26300092": {
+"before": [
+5,
+9
+],
+"after": [
+5,
+9
+]
+},
+"ethereum:0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8:26245240": {
+"before": [
+2,
+2
+],
+"after": [
+2,
+2
+]
+},
+"ethereum:0x8B7854488Fde088d686Ea672B6ba1A5242515f45:26408373": {
+"before": [
+4,
+7
+],
+"after": [
+4,
+7
+]
+},
+"ethereum:0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF:26408386": {
+"before": [
+5,
+7
+],
+"after": [
+5,
+7
+]
+},
+"ethereum:0xCe52ab41C40575B072A18C9700091Ccbe4A06710:26393620": {
+"before": [
+5,
+9
+],
+"after": [
+5,
+9
+]
+},
+"ethereum:0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52:26428839": {
+"before": [
+6,
+9
+],
+"after": [
+6,
+9
+]
+},
+"ethereum:0xFFe21561251c49AdccFad065C94Fb4931dF49081:26306594": {
+"before": [
+5,
+6
+],
+"after": [
+5,
+6
+]
+},
+"ethereum:0xbbf3f1421D886E9b2c5D716B5192aC998af2012c:26496574": {
+"before": [
+5,
+9
+],
+"after": [
+5,
+12
+]
+},
+"ethereum:0xbbf3f1421D886E9b2c5D716B5192aC998af2012c:26496579": {
+"before": [
+5,
+12
+],
+"after": [
+5,
+11
+]
+},
+"ethereum:0xcAD001c30E96765aC90307669d578219D4fb1DCe:26514085": {
+"before": [
+4,
+8
+],
+"after": [
+4,
+7
+]
+},
+"ethereum:0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa:26029325": {
+"before": [
+5,
+9
+],
+"after": [
+6,
+10
+]
+}
+}

@@ -20,70 +20,133 @@
    "label": "Aave Governance Guardian (Safe)",
    "chain": "ethereum",
    "address": "0xCe52ab41C40575B072A18C9700091Ccbe4A06710",
+   "block": 26393620,
    "added": 5,
    "removed": 5,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0x388febf169649d55ae77665754ee44226d5f201ea03d1655602201bb090231a6"
+   "tx": "https://etherscan.io/tx/0x388febf169649d55ae77665754ee44226d5f201ea03d1655602201bb090231a6",
+   "before": {
+    "threshold": 5,
+    "owners": 9
+   },
+   "after": {
+    "threshold": 5,
+    "owners": 9
+   }
   },
   {
    "date": "2026-11-13",
    "label": "Lido Emergency activation committee (Safe)",
    "chain": "ethereum",
    "address": "0x8B7854488Fde088d686Ea672B6ba1A5242515f45",
+   "block": 26408373,
    "added": 1,
    "removed": 1,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0xd5c9f484709251bc8d411ab25611af3145af9e1f1afec0e7e6387717b9ed5d92"
+   "tx": "https://etherscan.io/tx/0xd5c9f484709251bc8d411ab25611af3145af9e1f1afec0e7e6387717b9ed5d92",
+   "before": {
+    "threshold": 4,
+    "owners": 7
+   },
+   "after": {
+    "threshold": 4,
+    "owners": 7
+   }
   },
   {
    "date": "2026-11-13",
    "label": "Lido Emergency execution committee (Safe)",
    "chain": "ethereum",
    "address": "0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF",
+   "block": 26408386,
    "added": 1,
    "removed": 1,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0x2eeeef6711c6ce24053be93a51aecb07d318d11afcc0a0e71fb4865591930d94"
+   "tx": "https://etherscan.io/tx/0x2eeeef6711c6ce24053be93a51aecb07d318d11afcc0a0e71fb4865591930d94",
+   "before": {
+    "threshold": 5,
+    "owners": 7
+   },
+   "after": {
+    "threshold": 5,
+    "owners": 7
+   }
   },
   {
    "date": "2026-11-16",
    "label": "Yearn yChad multisig (Safe)",
    "chain": "ethereum",
    "address": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
+   "block": 26428839,
    "added": 1,
    "removed": 1,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0xf2ac69b26faa0ebcffcf6bdc8ea20263ca70331dc28336121a053b0d180b63ac"
+   "tx": "https://etherscan.io/tx/0xf2ac69b26faa0ebcffcf6bdc8ea20263ca70331dc28336121a053b0d180b63ac",
+   "before": {
+    "threshold": 6,
+    "owners": 9
+   },
+   "after": {
+    "threshold": 6,
+    "owners": 9
+   }
   },
   {
    "date": "2026-11-26",
    "label": "Compound Community multisig (Safe)",
    "chain": "ethereum",
    "address": "0xbbf3f1421D886E9b2c5D716B5192aC998af2012c",
+   "block": 26496574,
    "added": 3,
    "removed": 0,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0xebebbd0c16b38d25f59c52eececfaf1652a7dc179709b28bff0815dfc962efa2"
+   "tx": "https://etherscan.io/tx/0xebebbd0c16b38d25f59c52eececfaf1652a7dc179709b28bff0815dfc962efa2",
+   "before": {
+    "threshold": 5,
+    "owners": 9
+   },
+   "after": {
+    "threshold": 5,
+    "owners": 12
+   }
   },
   {
    "date": "2026-11-26",
    "label": "Compound Community multisig (Safe)",
    "chain": "ethereum",
    "address": "0xbbf3f1421D886E9b2c5D716B5192aC998af2012c",
+   "block": 26496579,
    "added": 0,
    "removed": 1,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e"
+   "tx": "https://etherscan.io/tx/0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e",
+   "before": {
+    "threshold": 5,
+    "owners": 12
+   },
+   "after": {
+    "threshold": 5,
+    "owners": 11
+   }
   },
   {
    "date": "2026-11-28",
    "label": "Euler DAO multisig (Safe)",
    "chain": "ethereum",
    "address": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+   "block": 26514085,
    "added": 4,
    "removed": 5,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0xacba2d2ed400466bdc59606a84fe2ebe1cdac1e4727531fbcecf122edf1a1904"
+   "tx": "https://etherscan.io/tx/0xacba2d2ed400466bdc59606a84fe2ebe1cdac1e4727531fbcecf122edf1a1904",
+   "before": {
+    "threshold": 4,
+    "owners": 8
+   },
+   "after": {
+    "threshold": 4,
+    "owners": 7
+   }
   }
  ],
  "cancelled": [

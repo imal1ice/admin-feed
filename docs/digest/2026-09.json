@@ -20,20 +20,38 @@
    "label": "Balancer Treasury (Safe)",
    "chain": "ethereum",
    "address": "0x0EFcCBb9E2C09Ea29551879bd9Da32362b32fc89",
+   "block": 25947848,
    "added": 1,
    "removed": 1,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0x844dc5560546fed29e07476e98561bc244c969738656ef7f25f1dba80b5fe3eb"
+   "tx": "https://etherscan.io/tx/0x844dc5560546fed29e07476e98561bc244c969738656ef7f25f1dba80b5fe3eb",
+   "before": {
+    "threshold": 5,
+    "owners": 7
+   },
+   "after": {
+    "threshold": 5,
+    "owners": 7
+   }
   },
   {
    "date": "2026-09-22",
    "label": "Morpho Owner Safe",
    "chain": "ethereum",
    "address": "0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa",
+   "block": 26029325,
    "added": 1,
    "removed": 0,
    "thresholdChanged": true,
-   "tx": "https://etherscan.io/tx/0xd7aae02089e6fe87453318fc49195d09f268c4fe7aaeb341228b7bc0870d4c1b"
+   "tx": "https://etherscan.io/tx/0xd7aae02089e6fe87453318fc49195d09f268c4fe7aaeb341228b7bc0870d4c1b",
+   "before": {
+    "threshold": 5,
+    "owners": 9
+   },
+   "after": {
+    "threshold": 6,
+    "owners": 10
+   }
   }
  ],
  "cancelled": [

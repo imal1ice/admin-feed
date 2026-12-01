@@ -20,40 +20,76 @@
    "label": "Yearn Brain multisig (Safe)",
    "chain": "ethereum",
    "address": "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7",
+   "block": 26197971,
    "added": 0,
    "removed": 2,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0xfcc529cfb0a85204a137315423f15f8a4a59fa4ad0b26d0603e9e0892d091065"
+   "tx": "https://etherscan.io/tx/0xfcc529cfb0a85204a137315423f15f8a4a59fa4ad0b26d0603e9e0892d091065",
+   "before": {
+    "threshold": 3,
+    "owners": 8
+   },
+   "after": {
+    "threshold": 3,
+    "owners": 6
+   }
   },
   {
    "date": "2026-10-22",
    "label": "Aave Risk Council (Safe)",
    "chain": "ethereum",
    "address": "0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8",
+   "block": 26245240,
    "added": 1,
    "removed": 1,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0x859204c2d79cce7548d73aebfd00e1c818a9f454f73eb354f44c5f98d70d3779"
+   "tx": "https://etherscan.io/tx/0x859204c2d79cce7548d73aebfd00e1c818a9f454f73eb354f44c5f98d70d3779",
+   "before": {
+    "threshold": 2,
+    "owners": 2
+   },
+   "after": {
+    "threshold": 2,
+    "owners": 2
+   }
   },
   {
    "date": "2026-10-29",
    "label": "Curve Emergency DAO (Safe)",
    "chain": "ethereum",
    "address": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+   "block": 26300092,
    "added": 2,
    "removed": 2,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0x3083723f8647cf70b47dc18880ec2980bfb6bae0211f3ffc27f7bd7f44ef199f"
+   "tx": "https://etherscan.io/tx/0x3083723f8647cf70b47dc18880ec2980bfb6bae0211f3ffc27f7bd7f44ef199f",
+   "before": {
+    "threshold": 5,
+    "owners": 9
+   },
+   "after": {
+    "threshold": 5,
+    "owners": 9
+   }
   },
   {
    "date": "2026-10-30",
    "label": "Lido Reseal committee (Safe)",
    "chain": "ethereum",
    "address": "0xFFe21561251c49AdccFad065C94Fb4931dF49081",
+   "block": 26306594,
    "added": 1,
    "removed": 1,
    "thresholdChanged": false,
-   "tx": "https://etherscan.io/tx/0x55a55d9ed600f6bc8e6af298a8c9ca2483ae0df54b7cc37138d35d61124f3d4c"
+   "tx": "https://etherscan.io/tx/0x55a55d9ed600f6bc8e6af298a8c9ca2483ae0df54b7cc37138d35d61124f3d4c",
+   "before": {
+    "threshold": 5,
+    "owners": 6
+   },
+   "after": {
+    "threshold": 5,
+    "owners": 6
+   }
   }
  ],
  "cancelled": [

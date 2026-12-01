@@ -559,15 +559,73 @@ def watched_addresses() -> int:
     return len(pairs)
 
 
+SAFESTATE = ROOT / "control" / "safestate.json"
+SIGNER_EVENTS = {"AddedOwner", "RemovedOwner", "ChangedThreshold"}
+
+
+def chain_rpcs() -> dict[str, str]:
+    """chain name -> RPC URL, from the watch list (the endpoints the poller itself reads)."""
+    out, chain = {}, ""
+    if WATCHLIST.exists():
+        for line in WATCHLIST.read_text(encoding="utf-8").splitlines():
+            m = re.search(r'chain_name:\s*"?([\w-]+)', line)
+            if m:
+                chain = m.group(1)
+            m = re.match(r'\s*rpc_url:\s*"?([^"\s]+)', line)
+            if m and chain:
+                out.setdefault(chain, m.group(1))
+    return out
+
+
+def safe_states(rows: list[dict]) -> dict[str, dict]:
+    """For every signer change, the Safe's threshold and owner count just before the block and at its end, so a line
+    can say "5 of 9 before and after". Keyed "chain:address:block". Read once over JSON-RPC (archive state) and cached;
+    a read the RPC will not answer this run is left out and retried on the next build. The digest renders without it."""
+    import time
+    import urllib.request
+    cache = json.loads(SAFESTATE.read_text()) if SAFESTATE.exists() else {}
+    rpcs = chain_rpcs()
+    want = sorted({(r.get("chain", ""), r.get("contract", ""), r.get("block", 0)) for r in rows
+                   if r.get("event") in SIGNER_EVENTS and r.get("block")})
+    fetched = 0
+    for chain, addr, block in want:
+        key = f"{chain}:{addr}:{block}"
+        if key in cache or chain not in rpcs:
+            continue
+        # getThreshold() and getOwners(), each at the block before and at the block itself
+        calls = [(sel, blk) for blk in (block - 1, block) for sel in ("0xe75235b8", "0xa0e67e2b")]
+        body = [{"jsonrpc": "2.0", "id": i, "method": "eth_call", "params": [{"to": addr, "data": sel}, hex(blk)]}
+                for i, (sel, blk) in enumerate(calls)]
+        req = urllib.request.Request(rpcs[chain], json.dumps(body).encode(), {"Content-Type": "application/json"})
+        for attempt in range(3):        # a public gateway rate-limits bursts: pace the reads and try again
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    answers = json.loads(resp.read())
+                res = {a["id"]: a["result"] for a in answers if isinstance(a, dict) and isinstance(a.get("result"), str)}
+                if len(res) == 4:
+                    thr = lambda x: int(x, 16)                              # noqa: E731
+                    count = lambda x: int(x[2 + 64:2 + 128], 16)            # noqa: E731  (the array's length word)
+                    cache[key] = {"before": [thr(res[0]), count(res[1])], "after": [thr(res[2]), count(res[3])]}
+                    fetched += 1
+                    break
+            except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
+                pass
+            time.sleep(2 ** attempt * 2)
+        time.sleep(0.5)
+    if fetched:
+        SAFESTATE.write_text(json.dumps({k: cache[k] for k in sorted(cache)}, indent=0))
+    return cache
+
+
 def digest_months(rows: list[dict], today: str | None = None) -> list[str]:
     """Complete calendar months with data, oldest first: from DIGEST_FIRST up to the month before the current one."""
     current = (today or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"))[:7]
     return sorted({r.get("ts", "")[:7] for r in rows} & {m for m in {r.get("ts", "")[:7] for r in rows} if DIGEST_FIRST <= m < current})
 
 
-def digest_data(rows: list[dict], month: str) -> dict:
+def digest_data(rows: list[dict], month: str, states: dict | None = None) -> dict:
     """Every figure of one month's digest, as data. The page is rendered from this and nothing else, so the JSON and
-    the HTML cannot disagree."""
+    the HTML cannot disagree. `states` (from safe_states) adds each Safe's threshold and owner count before and after."""
     rs = sorted((r for r in rows if r.get("ts", "").startswith(month)), key=lambda r: (r.get("ts", ""), r.get("block", 0)))
     classed = {e: k for k, (_, events) in DIGEST_CLASSES.items() for e in events}
     totals = {"events": len(rs), **{k: 0 for k in DIGEST_CLASSES}, "other": 0}
@@ -580,13 +638,18 @@ def digest_data(rows: list[dict], month: str) -> dict:
             continue
         c = changes.setdefault((r.get("contract"), r.get("tx_hash")), {
             "date": r["ts"][:10], "label": r.get("label", ""), "chain": r.get("chain", ""), "address": r.get("contract", ""),
-            "added": 0, "removed": 0, "thresholdChanged": False, "tx": tx_url(r)})
+            "block": r.get("block", 0), "added": 0, "removed": 0, "thresholdChanged": False, "tx": tx_url(r)})
         if r["event"] == "AddedOwner":
             c["added"] += 1
         elif r["event"] == "RemovedOwner":
             c["removed"] += 1
         else:
             c["thresholdChanged"] = True
+    for c in changes.values():
+        st = (states or {}).get(f"{c['chain']}:{c['address']}:{c['block']}")
+        if st:      # read from archive state at the block before and at the block itself
+            c["before"] = {"threshold": st["before"][0], "owners": st["before"][1]}
+            c["after"] = {"threshold": st["after"][0], "owners": st["after"][1]}
     by_contract = collections.Counter((r.get("label", ""), r.get("chain", ""), r.get("contract", "")) for r in rs)
     return {
         "month": month, "title": f"DeFi admin activity: {month_name(month)}", "url": f"{SITE}digest/{month}.html",
@@ -664,12 +727,16 @@ def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
             what = ", ".join(x for x in (_plural(c["added"], "signer") + " added" if c["added"] else "",
                                          _plural(c["removed"], "signer") + " removed" if c["removed"] else "",
                                          "threshold changed" if c["thresholdChanged"] else "") if x)
+            if c.get("before") and c.get("after"):
+                b, a = (f'{c[k]["threshold"]} of {c[k]["owners"]}' for k in ("before", "after"))
+                what += f"; {b} before and after" if a == b else f"; {b} before, {a} after"
             link = f' (<a href="{e(c["tx"])}">transaction</a>)' if c["tx"] else ""
             out.append(f'<li>{e(c["date"])} &middot; <b>{e(c["label"])}</b> ({e(c["chain"])}): {what}{link}</li>')
         out.append("</ul><p>These are ordinary Safe <code>AddedOwner</code>, <code>RemovedOwner</code> and <code>ChangedThreshold</code> events, "
                    "public the moment they land. Listing one is not a comment on it: signers change for ordinary reasons. The point of "
                    "listing them is that someone reads them. A line without &ldquo;threshold changed&rdquo; means that transaction "
-                   "emitted no <code>ChangedThreshold</code> event.</p>")
+                   "emitted no <code>ChangedThreshold</code> event. &ldquo;5 of 9&rdquo; is the Safe's threshold and number of owners, "
+                   "read from chain state at the block before the change and at the block of the change.</p>")
     else:
         out.append(f"<p>None of the watched Safes changed a signer or its threshold in {month_name(month)}.</p>")
 
@@ -713,11 +780,11 @@ def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
     return "\n".join(out)
 
 
-def render_digests(rows: list[dict], today: str | None = None) -> dict:
+def render_digests(rows: list[dict], today: str | None = None, states: dict | None = None) -> dict:
     """{path: text} for every complete month: digest/<month>.html, digest/<month>.json, the index and latest.json.
     A new month appears by itself on the first build after it ends."""
     months = digest_months(rows, today)
-    data = [digest_data(rows, m) for m in months]
+    data = [digest_data(rows, m, states) for m in months]
     out = {}
     for i, d in enumerate(data):
         out[f"digest/{d['month']}.html"] = render_digest(d, data[i - 1] if i else None, months[i + 1] if i + 1 < len(months) else None)
@@ -982,7 +1049,7 @@ def main() -> None:
     for _bpath, _bhtml in render_blog().items():
         (DOCS / _bpath).write_text(_bhtml, encoding="utf-8")
     (DOCS / "digest").mkdir(exist_ok=True)
-    for _dpath, _dtext in render_digests(rows).items():
+    for _dpath, _dtext in render_digests(rows, states=safe_states(rows)).items():
         (DOCS / _dpath).write_text(_dtext, encoding="utf-8")
     (DOCS / "sitemap.xml").write_text(render_sitemap(digest_months(rows)), encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")

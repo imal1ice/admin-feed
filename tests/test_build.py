@@ -64,6 +64,26 @@ class Digest(unittest.TestCase):
         self.assertIn("October 2026: 1 events", page)
         self.assertIn('<a href="2026-11.html">November 2026</a>', out["digest/index.html"])
 
+    def test_threshold_and_owner_count_are_shown_when_read_and_left_out_when_not(self):
+        rows = self.rows()
+        safe, block = "0x" + "5a" * 20, 5
+        states = {f"ethereum:{safe}:{block}": {"before": [3, 5], "after": [3, 5]}}
+        d = build.digest_data(rows, "2026-11", states)
+        self.assertEqual(d["signerChanges"][0]["before"], {"threshold": 3, "owners": 5})
+        page = build.render_digests(rows, today="2026-12-01", states=states)["digest/2026-11.html"]
+        self.assertIn("1 signer added, 1 signer removed; 3 of 5 before and after", page)
+        states[f"ethereum:{safe}:{block}"]["after"] = [4, 6]
+        page = build.render_digests(rows, today="2026-12-01", states=states)["digest/2026-11.html"]
+        self.assertIn("3 of 5 before, 4 of 6 after", page)
+        bare = build.render_digests(rows, today="2026-12-01")["digest/2026-11.html"]      # the RPC did not answer
+        self.assertIn("1 signer added, 1 signer removed (", bare)
+        self.assertNotIn("before and after", bare)
+
+    def test_rpc_urls_come_from_the_watch_list(self):
+        rpcs = build.chain_rpcs()
+        self.assertEqual(set(rpcs), {"ethereum", "arbitrum", "optimism", "base"})
+        self.assertTrue(all(u.startswith("https://") for u in rpcs.values()))
+
     def test_sitemap_lists_each_month(self):
         sm = build.render_sitemap(["2026-10", "2026-11"])
         ET.fromstring(sm)
