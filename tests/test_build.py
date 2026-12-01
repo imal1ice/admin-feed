@@ -18,6 +18,59 @@ def alert(**kw):
     return {**row, **kw}
 
 
+class Digest(unittest.TestCase):
+    def rows(self):
+        safe = dict(contract="0x" + "5a" * 20, label="Treasury <Safe>", source="Safe", severity="critical")
+        return [
+            alert(ts="2026-07-30T10:00:00Z"),                                    # before the first full month
+            alert(ts="2026-10-05T10:00:00Z", event="QueueTransaction"),
+            alert(ts="2026-11-02T10:00:00Z", event="CallScheduled"),
+            alert(ts="2026-11-03T10:00:00Z", event="CallExecuted"),
+            alert(ts="2026-11-04T10:00:00Z", event="CancelTransaction"),
+            alert(ts="2026-11-05T10:00:00Z", event="SolverAdded"),               # no class: counted as other
+            alert(ts="2026-11-06T10:00:00Z", event="AddedOwner", tx_hash="0x" + "01" * 32, **safe),
+            alert(ts="2026-11-06T10:00:00Z", event="RemovedOwner", tx_hash="0x" + "01" * 32, **safe),
+            alert(ts="2026-11-09T10:00:00Z", event="ChangedThreshold", tx_hash="0x" + "02" * 32, **safe),
+            alert(ts="2026-12-01T05:00:00Z"),                                    # the month in progress
+        ]
+
+    def test_only_complete_months_get_a_digest(self):
+        self.assertEqual(build.digest_months(self.rows(), today="2026-12-01"), ["2026-10", "2026-11"])
+        self.assertEqual(build.digest_months(self.rows(), today="2026-11-30"), ["2026-10"])     # November not over yet
+
+    def test_every_event_is_counted_once_and_rotations_are_grouped_per_transaction(self):
+        d = build.digest_data(self.rows(), "2026-11")
+        t = d["totals"]
+        self.assertEqual(t, {"events": 7, "signerChanges": 3, "executed": 1, "queuedOrProposed": 1, "cancelled": 1, "other": 1})
+        self.assertEqual(sum(v for k, v in t.items() if k != "events"), t["events"])
+        self.assertEqual([(c["added"], c["removed"], c["thresholdChanged"]) for c in d["signerChanges"]], [(1, 1, False), (0, 0, True)])
+        self.assertEqual((d["safesWithSignerChanges"], d["signerChangeTransactions"]), (1, 2))
+        self.assertEqual(d["otherEvents"], {"SolverAdded": 1})
+
+    def test_page_and_json_agree_and_on_chain_text_is_escaped(self):
+        out = build.render_digests(self.rows(), today="2026-12-01")
+        self.assertEqual(sorted(out), ["digest/2026-10.html", "digest/2026-10.json", "digest/2026-11.html", "digest/2026-11.json",
+                                       "digest/index.html", "digest/latest.json"])
+        d = json.loads(out["digest/2026-11.json"])
+        self.assertEqual(json.loads(out["digest/latest.json"]), d)
+        page = out["digest/2026-11.html"]
+        self.assertIn("DeFi admin activity: November 2026", page)
+        self.assertIn(f'<b>{d["totals"]["events"]}</b><span>admin-surface events recorded</span>', page)
+        self.assertIn("1 watched Safe changed signers or threshold, in 2 transactions (3 owner or threshold events in all)", page)
+        self.assertIn("<b>1</b><span>multisigs that changed signers or threshold</span>", page)
+        self.assertIn("Treasury &lt;Safe&gt;", page)
+        self.assertNotIn("Treasury <Safe>", page)
+        self.assertIn('href="2026-10.html"', page)                              # previous month linked
+        self.assertIn("October 2026: 1 events", page)
+        self.assertIn('<a href="2026-11.html">November 2026</a>', out["digest/index.html"])
+
+    def test_sitemap_lists_each_month(self):
+        sm = build.render_sitemap(["2026-10", "2026-11"])
+        ET.fromstring(sm)
+        self.assertIn("digest/2026-11.html", sm)
+        self.assertIn(build.SITE + "digest/</loc>", sm)
+
+
 class Rss(unittest.TestCase):
     def test_on_chain_control_characters_do_not_break_the_feed(self):
         rows = [alert(message="title\x00\x08\x1b\x7f ￾<b>&", label="a\x0bb")]

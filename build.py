@@ -119,7 +119,7 @@ h2{{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-
 footer{{color:var(--muted);font-size:13px;margin-top:32px}}
 </style></head><body>
 <h1>Admin surface changes</h1>
-<p class="sub">Timelock queues, upgrades, role grants, Safe signer changes and queued Safe transactions on major protocols across Ethereum, Arbitrum, Optimism and Base, as they happen. Polled hourly by <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> on a free GitHub Actions runner. <a href="report.html">Report: who controls 36 DeFi protocols</a> · <a href="activity.html">Three months of admin activity</a> · <a href="transparency.html">Control surface at a glance</a> · <a href="disclosures.html">Control disclosures</a> · <a href="diamonds.html">Who can upgrade your diamond?</a> · <a href="blog/">Blog</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/imal1ice/admin-feed">source and config</a> · <a href="work.html">About and contact</a></p>"""]
+<p class="sub">Timelock queues, upgrades, role grants, Safe signer changes and queued Safe transactions on major protocols across Ethereum, Arbitrum, Optimism and Base, as they happen. Polled hourly by <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> on a free GitHub Actions runner. <a href="report.html">Report: who controls 36 DeFi protocols</a> · <a href="digest/">Monthly digest</a> · <a href="activity.html">Three months of admin activity</a> · <a href="transparency.html">Control surface at a glance</a> · <a href="disclosures.html">Control disclosures</a> · <a href="diamonds.html">Who can upgrade your diamond?</a> · <a href="blog/">Blog</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/imal1ice/admin-feed">source and config</a> · <a href="work.html">About and contact</a></p>"""]
     if not rows:
         parts.append("<p>No changes recorded yet. The feed started on " + gen + ".</p>")
     for day, items in by_day.items():
@@ -396,12 +396,13 @@ def render_transparency(rows: list[dict]) -> str:
             .replace("%%ASOF%%", TRANS_ASOF).replace("%%GEN%%", gen))
 
 
-SITEMAP_PAGES = ["", "transparency.html", "disclosures.html", "diamonds.html", "blog/", "report.html", "control/", "activity.html", "work.html"]
+SITEMAP_PAGES = ["", "transparency.html", "disclosures.html", "diamonds.html", "blog/", "digest/", "report.html", "control/", "activity.html", "work.html"]
 
 
-def render_sitemap() -> str:
+def render_sitemap(digest_months_: list[str] | None = None) -> str:
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     pages = SITEMAP_PAGES + [f"blog/{post['slug']}.html" for post in BLOG_POSTS]    # each post, not only the index
+    pages += [f"digest/{m}.html" for m in (digest_months_ or [])]
     urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>" for p in pages)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n"
 
@@ -518,6 +519,234 @@ ownerwatch probe --prove --markdown --rpc https://ethereum-rpc.publicnode.com &l
 def render_diamonds() -> str:
     gen = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     return DIAMONDS_TEMPLATE.replace("%%GEN%%", gen)
+
+
+# ---- monthly digest (a citeable, self-updating record: one page and one JSON file per complete month) ----
+DIGEST_FIRST = "2026-08"     # the first full calendar month the feed covers (it starts 2026-07-30)
+WATCHLIST = ROOT / "ownerwatch.yaml"
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+# What each count means, by event name. One proposal can appear in several classes over its life (created, queued,
+# executed), so these count events, not proposals.
+DIGEST_CLASSES = {
+    "signerChanges": ("owner or threshold events on multisigs", {"AddedOwner", "RemovedOwner", "ChangedThreshold"}),
+    "executed": ("privileged actions executed", {"ExecuteTransaction", "CallExecuted", "PayloadExecuted", "ProposalExecuted", "ExecuteVote",
+                                                 "SpellExecuted", "ExecutionFromModuleSuccess", "ExecutionSuccess"}),
+    "queuedOrProposed": ("queued or proposed, visible before they ran",
+                         {"QueueTransaction", "CallScheduled", "PayloadCreated", "PayloadQueued", "ProposalCreated", "ProposalQueued",
+                          "ProposalAdded", "ProposalSubmitted", "ProposalScheduled", "StartVote", "SpellPlotted", "SafeTxProposed",
+                          "UpgradePending"}),
+    "cancelled": ("cancelled before they ran", {"ProposalCanceled", "CancelTransaction", "ProposalDestroyed", "Cancelled"}),
+}
+
+
+def month_name(m: str) -> str:
+    return f"{MONTHS[int(m[5:7]) - 1]} {m[:4]}"
+
+
+def watched_addresses() -> int:
+    """Watched contracts and Safes: distinct (chain, address) pairs in the watch list. The same address on two chains is
+    two deployments; a Safe listed both for its events and for its queue is one. Read line by line: standard library only."""
+    if not WATCHLIST.exists():
+        return 0
+    chain, pairs = "", set()
+    for line in WATCHLIST.read_text(encoding="utf-8").splitlines():
+        m = re.search(r'chain_name:\s*"?([\w-]+)', line)
+        if m:
+            chain = m.group(1)
+        m = re.search(r'address:\s*"?(0x[0-9a-fA-F]{40})', line)
+        if m:
+            pairs.add((chain, m.group(1).lower()))
+    return len(pairs)
+
+
+def digest_months(rows: list[dict], today: str | None = None) -> list[str]:
+    """Complete calendar months with data, oldest first: from DIGEST_FIRST up to the month before the current one."""
+    current = (today or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"))[:7]
+    return sorted({r.get("ts", "")[:7] for r in rows} & {m for m in {r.get("ts", "")[:7] for r in rows} if DIGEST_FIRST <= m < current})
+
+
+def digest_data(rows: list[dict], month: str) -> dict:
+    """Every figure of one month's digest, as data. The page is rendered from this and nothing else, so the JSON and
+    the HTML cannot disagree."""
+    rs = sorted((r for r in rows if r.get("ts", "").startswith(month)), key=lambda r: (r.get("ts", ""), r.get("block", 0)))
+    classed = {e: k for k, (_, events) in DIGEST_CLASSES.items() for e in events}
+    totals = {"events": len(rs), **{k: 0 for k in DIGEST_CLASSES}, "other": 0}
+    for r in rs:
+        totals[classed.get(r.get("event"), "other")] += 1
+    # signer changes, one entry per Safe per transaction: a rotation is one decision, however many owner events it emits
+    changes: dict[tuple, dict] = {}
+    for r in rs:
+        if r.get("event") not in DIGEST_CLASSES["signerChanges"][1]:
+            continue
+        c = changes.setdefault((r.get("contract"), r.get("tx_hash")), {
+            "date": r["ts"][:10], "label": r.get("label", ""), "chain": r.get("chain", ""), "address": r.get("contract", ""),
+            "added": 0, "removed": 0, "thresholdChanged": False, "tx": tx_url(r)})
+        if r["event"] == "AddedOwner":
+            c["added"] += 1
+        elif r["event"] == "RemovedOwner":
+            c["removed"] += 1
+        else:
+            c["thresholdChanged"] = True
+    by_contract = collections.Counter((r.get("label", ""), r.get("chain", ""), r.get("contract", "")) for r in rs)
+    return {
+        "month": month, "title": f"DeFi admin activity: {month_name(month)}", "url": f"{SITE}digest/{month}.html",
+        "source": SITE, "watchedAddresses": watched_addresses(),
+        "totals": totals,
+        "safesWithSignerChanges": len({(c["chain"], c["address"]) for c in changes.values()}),
+        "signerChangeTransactions": len(changes),
+        "signerChanges": list(changes.values()),
+        "cancelled": [{"date": r["ts"][:10], "label": r.get("label", ""), "chain": r.get("chain", ""), "event": r.get("event", ""),
+                       "tx": tx_url(r)} for r in rs if r.get("event") in DIGEST_CLASSES["cancelled"][1]],
+        "byChain": dict(collections.Counter(r.get("chain", "") for r in rs).most_common()),
+        "bySeverity": dict(collections.Counter(r.get("severity", "") for r in rs).most_common()),
+        "byContract": [{"label": l, "chain": c, "address": a, "events": n} for (l, c, a), n in by_contract.most_common()],
+        "otherEvents": dict(collections.Counter(r.get("event", "") for r in rs if r.get("event") not in classed).most_common()),
+        "definitions": {k: {"meaning": meaning, "events": sorted(events)} for k, (meaning, events) in DIGEST_CLASSES.items()},
+    }
+
+
+_DIGEST_STYLE = """<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#b00020}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--muted:#999;--line:#2a2a2a;--accent:#ff6b6b}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px} p.sub{color:var(--muted);margin:0 0 28px}
+h2{font-size:18px;margin:32px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px}
+.stat b{display:block;font-size:28px;line-height:1.1;color:var(--accent)} .stat span{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+ul{padding-left:20px} li{margin:6px 0} a{color:inherit} code{font-size:14px}
+pre{background:var(--line);padding:12px;border-radius:6px;overflow-x:auto;font-size:13px}
+footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+</style>"""
+
+
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
+    e = html.escape
+    t, month = d["totals"], d["month"]
+    desc = (f"{t['events']} admin-surface events on {d['watchedAddresses']} watched control contracts and Safes in {month_name(month)}: "
+            f"{_plural(d['safesWithSignerChanges'], 'Safe')} changed signers, {t['executed']} privileged "
+            f"actions executed, {t['queuedOrProposed']} queued or proposed. Each one links to its transaction.")
+    out = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+           f'<title>{e(d["title"])}</title><meta name="description" content="{e(desc, quote=True)}">'
+           f'<link rel="alternate" type="application/json" href="{month}.json">'
+           f'{head_extra(d["title"], desc, d["url"])}{_DIGEST_STYLE}</head><body>',
+           f'<h1>{e(d["title"])}</h1>',
+           f'<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="./">all months</a> &middot; '
+           f'<a href="{month}.json">this month as JSON</a></p>',
+           f'<p>The <a href="../">admin-feed</a> watches the control contracts of major DeFi protocols &mdash; timelocks, governors, treasuries '
+           f'and owner multisigs, {d["watchedAddresses"]} contracts and Safes on Ethereum, Arbitrum, Optimism and Base &mdash; and records every '
+           f'admin-surface event they emit. This is what it recorded in {month_name(month)}. Every figure is a count of on-chain events, '
+           f'each one linked to its transaction. It is a record, not a judgement about any project.</p>',
+           '<div class="stats">',
+           f'<div class="stat"><b>{t["events"]}</b><span>admin-surface events recorded</span></div>']
+    out.append(f'<div class="stat"><b>{d["safesWithSignerChanges"]}</b><span>multisigs that changed signers or threshold</span></div>')
+    for k in ("executed", "queuedOrProposed", "cancelled"):
+        out.append(f'<div class="stat"><b>{t[k]}</b><span>{e(DIGEST_CLASSES[k][0])}</span></div>')
+    out.append("</div>")
+    if prev:
+        p = prev["totals"]
+        out.append(f'<p>For comparison, {month_name(prev["month"])}: {p["events"]} events, {_plural(prev["safesWithSignerChanges"], "multisig")} '
+                   f'changed signers or threshold, {p["executed"]} executed, {p["queuedOrProposed"]} queued or proposed, {p["cancelled"]} cancelled.</p>')
+
+    out.append("<h2>Who changed their keys</h2>")
+    if d["signerChanges"]:
+        out.append(f'<p>A change to who holds a multisig\'s keys is one of the sharpest control events. In {month_name(month)}, '
+                   f'{_plural(d["safesWithSignerChanges"], "watched Safe")} changed signers or threshold, in '
+                   f'{_plural(d["signerChangeTransactions"], "transaction")} ({t["signerChanges"]} owner or threshold events in all). '
+                   f'One line per Safe per transaction:</p><ul>')
+        for c in d["signerChanges"]:
+            what = ", ".join(x for x in (_plural(c["added"], "signer") + " added" if c["added"] else "",
+                                         _plural(c["removed"], "signer") + " removed" if c["removed"] else "",
+                                         "threshold changed" if c["thresholdChanged"] else "") if x)
+            link = f' (<a href="{e(c["tx"])}">transaction</a>)' if c["tx"] else ""
+            out.append(f'<li>{e(c["date"])} &middot; <b>{e(c["label"])}</b> ({e(c["chain"])}): {what}{link}</li>')
+        out.append("</ul><p>These are ordinary Safe <code>AddedOwner</code>, <code>RemovedOwner</code> and <code>ChangedThreshold</code> events, "
+                   "public the moment they land. Listing one is not a comment on it: signers change for ordinary reasons. The point of "
+                   "listing them is that someone reads them. A line without &ldquo;threshold changed&rdquo; means that transaction "
+                   "emitted no <code>ChangedThreshold</code> event.</p>")
+    else:
+        out.append(f"<p>None of the watched Safes changed a signer or its threshold in {month_name(month)}.</p>")
+
+    out.append("<h2>Cancelled before it ran</h2>")
+    if d["cancelled"]:
+        out.append("<ul>")
+        for c in d["cancelled"]:
+            link = f' (<a href="{e(c["tx"])}">transaction</a>)' if c["tx"] else ""
+            out.append(f'<li>{e(c["date"])} &middot; <b>{e(c["label"])}</b> ({e(c["chain"])}): <code>{e(c["event"])}</code>{link}</li>')
+        out.append("</ul>")
+    else:
+        out.append(f"<p>No watched timelock or governor recorded a cancellation in {month_name(month)}.</p>")
+
+    out.append('<h2>Where the activity was</h2><table><tr><th>Control contract</th><th>Chain</th><th class="n">Events</th></tr>')
+    for c in d["byContract"][:12]:
+        base = EXPLORERS.get(c["chain"], "")
+        name = f'<a href="{base}/address/{e(c["address"])}">{e(c["label"])}</a>' if base and c["address"].startswith("0x") else e(c["label"])
+        out.append(f'<tr><td>{name}</td><td>{e(c["chain"])}</td><td class="n">{c["events"]}</td></tr>')
+    quiet = len(d["byContract"]) - 12
+    out.append("</table>" + (f"<p>{_plural(quiet, 'more contract')} had events this month; the full list is in the JSON.</p>" if quiet > 0 else ""))
+    out.append("<p>By chain: " + ", ".join(f"{e(k)} {v}" for k, v in d["byChain"].items()) + ".</p>")
+
+    out.append("<h2>How to read these numbers</h2><ul>")
+    for k, (meaning, events) in DIGEST_CLASSES.items():
+        out.append(f"<li><b>{e(meaning[0].upper() + meaning[1:])}</b>: " + ", ".join(f"<code>{e(x)}</code>" for x in sorted(events)) + ".</li>")
+    if d["otherEvents"]:
+        out.append(f'<li><b>Everything else</b> ({t["other"]}): ' + ", ".join(f"<code>{e(k)}</code> {v}" for k, v in d["otherEvents"].items()) + ".</li>")
+    out.append("</ul><p>These count events, not proposals: one proposal can appear as created, queued and executed. The counts cover the "
+               "watch list and nothing else, so they describe these contracts, not DeFi as a whole. A contract with no events emitted "
+               "none; that says nothing about what happened off-chain. Events are decoded from public chain state with "
+               '<a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>; the watch list and the poller are in the '
+               '<a href="https://github.com/imal1ice/admin-feed">repository</a>, and the catalog of what is decoded is in the '
+               '<a href="../control/methodology.html">methodology</a>.</p>')
+    out.append(f'<h2>Cite or reuse</h2><p>The same figures are in <a href="{month}.json">{month}.json</a>, generated from the same data as this page. '
+               f'To cite: <em>imal1ice, &ldquo;{e(d["title"])}&rdquo;, admin-feed monthly digest, {e(d["url"])}</em>.</p>')
+    nav = [f'<a href="{prev["month"]}.html">&larr; {month_name(prev["month"])}</a>' if prev else "",
+           f'<a href="{nxt}.html">{month_name(nxt)} &rarr;</a>' if nxt else ""]
+    out.append("<footer>" + " &middot; ".join(x for x in (*nav, '<a href="./">All months</a>', '<a href="../">Live feed</a>',
+                                                          '<a href="../feed.xml">RSS</a>', '<a href="../blog/">Blog</a>') if x)
+               + ". Read from the chain with <a href=\"https://github.com/imal1ice/ownerwatch\">ownerwatch</a>.</footer></body></html>")
+    return "\n".join(out)
+
+
+def render_digests(rows: list[dict], today: str | None = None) -> dict:
+    """{path: text} for every complete month: digest/<month>.html, digest/<month>.json, the index and latest.json.
+    A new month appears by itself on the first build after it ends."""
+    months = digest_months(rows, today)
+    data = [digest_data(rows, m) for m in months]
+    out = {}
+    for i, d in enumerate(data):
+        out[f"digest/{d['month']}.html"] = render_digest(d, data[i - 1] if i else None, months[i + 1] if i + 1 < len(months) else None)
+        out[f"digest/{d['month']}.json"] = json.dumps(d, indent=1)
+    title = "DeFi admin activity, month by month"
+    desc = "A monthly record of admin-surface events on major DeFi control contracts: multisig signer changes, executed and queued privileged actions, cancellations. Each figure links to its transactions; each month is also published as JSON."
+    idx = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+           f'<title>{title}</title><meta name="description" content="{html.escape(desc, quote=True)}">'
+           f'{head_extra(title, desc, SITE + "digest/")}{_DIGEST_STYLE}</head><body>',
+           f"<h1>{title}</h1>",
+           '<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="latest.json">latest month as JSON</a></p>',
+           "<p>What the admin-feed recorded on the control contracts it watches, one page per complete month. Counts of on-chain events, "
+           "each linked to its transaction; a record, not a judgement about any project.</p>",
+           '<table><tr><th>Month</th><th class="n">Events</th><th class="n">Multisigs that changed signers</th><th class="n">Executed</th>'
+           '<th class="n">Queued or proposed</th><th class="n">Cancelled</th></tr>']
+    for d in reversed(data):
+        t = d["totals"]
+        idx.append(f'<tr><td><a href="{d["month"]}.html">{month_name(d["month"])}</a></td><td class="n">{t["events"]}</td>'
+                   f'<td class="n">{d["safesWithSignerChanges"]}</td><td class="n">{t["executed"]}</td>'
+                   f'<td class="n">{t["queuedOrProposed"]}</td><td class="n">{t["cancelled"]}</td></tr>')
+    idx.append("</table><p>Months before November 2026 were read from chain history when the watch list was assembled in late October 2026; "
+               "later months are recorded as they happen. Queued Safe transactions come from the Safe Transaction Service and are only seen live, "
+               "so they are absent from the months read from history.</p>"
+               '<footer><a href="../">Live feed</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../blog/">Blog</a>. '
+               'Read from the chain with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>.</footer></body></html>')
+    out["digest/index.html"] = "\n".join(idx)
+    if data:
+        out["digest/latest.json"] = json.dumps(data[-1], indent=1)
+    return out
 
 
 # ---- blog (reputation funnel; posts are hand-authored HTML bodies) ----
@@ -752,7 +981,10 @@ def main() -> None:
     (DOCS / "blog").mkdir(exist_ok=True)
     for _bpath, _bhtml in render_blog().items():
         (DOCS / _bpath).write_text(_bhtml, encoding="utf-8")
-    (DOCS / "sitemap.xml").write_text(render_sitemap(), encoding="utf-8")
+    (DOCS / "digest").mkdir(exist_ok=True)
+    for _dpath, _dtext in render_digests(rows).items():
+        (DOCS / _dpath).write_text(_dtext, encoding="utf-8")
+    (DOCS / "sitemap.xml").write_text(render_sitemap(digest_months(rows)), encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("")
     print(f"rendered {len(rows)} alerts")

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeFi admin activity: October 2026</title><meta name="description" content="253 admin-surface events on 71 watched control contracts and Safes in October 2026: 4 Safes changed signers, 116 privileged actions executed, 93 queued or proposed. Each one links to its transaction."><link rel="alternate" type="application/json" href="2026-10.json"><link rel="icon" type="image/png" sizes="180x180" href="https://imal1ice.github.io/admin-feed/favicon.png"><link rel="apple-touch-icon" href="https://imal1ice.github.io/admin-feed/favicon.png"><meta name="theme-color" content="#121D30"><meta property="og:type" content="website"><meta property="og:title" content="DeFi admin activity: October 2026"><meta property="og:description" content="253 admin-surface events on 71 watched control contracts and Safes in October 2026: 4 Safes changed signers, 116 privileged actions executed, 93 queued or proposed. Each one links to its transaction."><meta property="og:url" content="https://imal1ice.github.io/admin-feed/digest/2026-10.html"><meta property="og:image" content="https://imal1ice.github.io/admin-feed/og-image.png"><meta name="twitter:card" content="summary_large_image"><style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#b00020}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--muted:#999;--line:#2a2a2a;--accent:#ff6b6b}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px} p.sub{color:var(--muted);margin:0 0 28px}
+h2{font-size:18px;margin:32px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px}
+.stat b{display:block;font-size:28px;line-height:1.1;color:var(--accent)} .stat span{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+ul{padding-left:20px} li{margin:6px 0} a{color:inherit} code{font-size:14px}
+pre{background:var(--line);padding:12px;border-radius:6px;overflow-x:auto;font-size:13px}
+footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body>
+<h1>DeFi admin activity: October 2026</h1>
+<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="./">all months</a> &middot; <a href="2026-10.json">this month as JSON</a></p>
+<p>The <a href="../">admin-feed</a> watches the control contracts of major DeFi protocols &mdash; timelocks, governors, treasuries and owner multisigs, 71 contracts and Safes on Ethereum, Arbitrum, Optimism and Base &mdash; and records every admin-surface event they emit. This is what it recorded in October 2026. Every figure is a count of on-chain events, each one linked to its transaction. It is a record, not a judgement about any project.</p>
+<div class="stats">
+<div class="stat"><b>253</b><span>admin-surface events recorded</span></div>
+<div class="stat"><b>4</b><span>multisigs that changed signers or threshold</span></div>
+<div class="stat"><b>116</b><span>privileged actions executed</span></div>
+<div class="stat"><b>93</b><span>queued or proposed, visible before they ran</span></div>
+<div class="stat"><b>15</b><span>cancelled before they ran</span></div>
+</div>
+<p>For comparison, September 2026: 195 events, 2 multisigs changed signers or threshold, 115 executed, 66 queued or proposed, 1 cancelled.</p>
+<h2>Who changed their keys</h2>
+<p>A change to who holds a multisig's keys is one of the sharpest control events. In October 2026, 4 watched Safes changed signers or threshold, in 4 transactions (10 owner or threshold events in all). One line per Safe per transaction:</p><ul>
+<li>2026-10-15 &middot; <b>Yearn Brain multisig (Safe)</b> (ethereum): 2 signers removed (<a href="https://etherscan.io/tx/0xfcc529cfb0a85204a137315423f15f8a4a59fa4ad0b26d0603e9e0892d091065">transaction</a>)</li>
+<li>2026-10-22 &middot; <b>Aave Risk Council (Safe)</b> (ethereum): 1 signer added, 1 signer removed (<a href="https://etherscan.io/tx/0x859204c2d79cce7548d73aebfd00e1c818a9f454f73eb354f44c5f98d70d3779">transaction</a>)</li>
+<li>2026-10-29 &middot; <b>Curve Emergency DAO (Safe)</b> (ethereum): 2 signers added, 2 signers removed (<a href="https://etherscan.io/tx/0x3083723f8647cf70b47dc18880ec2980bfb6bae0211f3ffc27f7bd7f44ef199f">transaction</a>)</li>
+<li>2026-10-30 &middot; <b>Lido Reseal committee (Safe)</b> (ethereum): 1 signer added, 1 signer removed (<a href="https://etherscan.io/tx/0x55a55d9ed600f6bc8e6af298a8c9ca2483ae0df54b7cc37138d35d61124f3d4c">transaction</a>)</li>
+</ul><p>These are ordinary Safe <code>AddedOwner</code>, <code>RemovedOwner</code> and <code>ChangedThreshold</code> events, public the moment they land. Listing one is not a comment on it: signers change for ordinary reasons. The point of listing them is that someone reads them. A line without &ldquo;threshold changed&rdquo; means that transaction emitted no <code>ChangedThreshold</code> event.</p>
+<h2>Cancelled before it ran</h2>
+<ul>
+<li>2026-10-07 &middot; <b>Compound Governor Bravo (proxy)</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-07 &middot; <b>Compound Timelock</b> (ethereum): <code>CancelTransaction</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-07 &middot; <b>Compound Timelock</b> (ethereum): <code>CancelTransaction</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-07 &middot; <b>Compound Governor Bravo (proxy)</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-07 &middot; <b>Compound Timelock</b> (ethereum): <code>CancelTransaction</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-07 &middot; <b>Compound Timelock</b> (ethereum): <code>CancelTransaction</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-07 &middot; <b>Compound Timelock</b> (ethereum): <code>CancelTransaction</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-07 &middot; <b>Compound Timelock</b> (ethereum): <code>CancelTransaction</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>
+<li>2026-10-16 &middot; <b>Aave Governance V3</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0xb725848951cc6f4ae31be76bba35ea126f19c1a394fb8b1dfd44355f52f1e4ee">transaction</a>)</li>
+<li>2026-10-22 &middot; <b>Compound Governor Bravo (proxy)</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0x37fd519f516b44507a9798e04b3cce4d31534689cf37893d5bac6174fd121800">transaction</a>)</li>
+<li>2026-10-27 &middot; <b>Rocket Pool protocol DAO proposals</b> (ethereum): <code>ProposalDestroyed</code> (<a href="https://etherscan.io/tx/0xa33bb57ebec195aa27787b623dcdb00e188d36db988a25b664c5f0656c53f62c">transaction</a>)</li>
+<li>2026-10-28 &middot; <b>Rocket Pool protocol DAO proposals</b> (ethereum): <code>ProposalDestroyed</code> (<a href="https://etherscan.io/tx/0x3703de45b468afb7154fdb4482113d754352f1669201ed27cb41dacdf4f97953">transaction</a>)</li>
+<li>2026-10-29 &middot; <b>Compound Governor Bravo (proxy)</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0xc89da928d3b0b5ddc47230ebef122c311b5dbe6eccd34ede0585aae1d3747fc3">transaction</a>)</li>
+<li>2026-10-31 &middot; <b>Compound Governor Bravo (proxy)</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0x790d887130ed420e90c6b9ae6bcb334e14a5c74d4a8abc7daba50c4f3f1a3ba0">transaction</a>)</li>
+<li>2026-10-31 &middot; <b>Compound Timelock</b> (ethereum): <code>CancelTransaction</code> (<a href="https://etherscan.io/tx/0x790d887130ed420e90c6b9ae6bcb334e14a5c74d4a8abc7daba50c4f3f1a3ba0">transaction</a>)</li>
+</ul>
+<h2>Where the activity was</h2><table><tr><th>Control contract</th><th>Chain</th><th class="n">Events</th></tr>
+<tr><td><a href="https://etherscan.io/address/0x0EFcCBb9E2C09Ea29551879bd9Da32362b32fc89">Balancer Treasury (Safe)</a></td><td>ethereum</td><td class="n">34</td></tr>
+<tr><td><a href="https://etherscan.io/address/0xFe89cc7aBB2C4183683ab71653C4cdc9B02D44b7">ENS DAO Timelock</a></td><td>ethereum</td><td class="n">30</td></tr>
+<tr><td><a href="https://etherscan.io/address/0x309a862bbC1A00e45506cB8A802D1ff10004c8C0">Compound Governor Bravo (proxy)</a></td><td>ethereum</td><td class="n">29</td></tr>
+<tr><td><a href="https://etherscan.io/address/0x6d903f6003cca6255D85CcA4D3B5E5146dC33925">Compound Timelock</a></td><td>ethereum</td><td class="n">29</td></tr>
+<tr><td><a href="https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC">Uniswap Timelock</a></td><td>ethereum</td><td class="n">18</td></tr>
+<tr><td><a href="https://etherscan.io/address/0xdAbad81aF85554E9ae636395611C58F7eC1aAEc5">Aave Payloads Controller (proxy)</a></td><td>ethereum</td><td class="n">17</td></tr>
+<tr><td><a href="https://etherscan.io/address/0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7">Aave Governance V3</a></td><td>ethereum</td><td class="n">15</td></tr>
+<tr><td><a href="https://etherscan.io/address/0xE478de485ad2fe566d49342Cbd03E49ed7DB3356">Curve Ownership voting</a></td><td>ethereum</td><td class="n">10</td></tr>
+<tr><td><a href="https://etherscan.io/address/0x2c4c28DDBdAc9C5E7055b4C863b72eA0149D8aFE">CoW GPv2AllowListAuthentication</a></td><td>ethereum</td><td class="n">8</td></tr>
+<tr><td><a href="https://etherscan.io/address/0x00000000000004533Fe15556B1E086BB1A72cEae">0x Settler deployer</a></td><td>ethereum</td><td class="n">6</td></tr>
+<tr><td><a href="https://basescan.org/address/0x2DC219E716793fb4b21548C0f009Ba3Af753ab01">Aave Payloads Controller (proxy)</a></td><td>base</td><td class="n">6</td></tr>
+<tr><td><a href="https://arbiscan.io/address/0x89644CA1bB8064760312AE4F03ea41b05dA3637C">Aave Payloads Controller (proxy)</a></td><td>arbitrum</td><td class="n">5</td></tr>
+</table><p>20 more contracts had events this month; the full list is in the JSON.</p>
+<p>By chain: ethereum 236, arbitrum 9, base 6, optimism 2.</p>
+<h2>How to read these numbers</h2><ul>
+<li><b>Owner or threshold events on multisigs</b>: <code>AddedOwner</code>, <code>ChangedThreshold</code>, <code>RemovedOwner</code>.</li>
+<li><b>Privileged actions executed</b>: <code>CallExecuted</code>, <code>ExecuteTransaction</code>, <code>ExecuteVote</code>, <code>ExecutionFromModuleSuccess</code>, <code>ExecutionSuccess</code>, <code>PayloadExecuted</code>, <code>ProposalExecuted</code>, <code>SpellExecuted</code>.</li>
+<li><b>Queued or proposed, visible before they ran</b>: <code>CallScheduled</code>, <code>PayloadCreated</code>, <code>PayloadQueued</code>, <code>ProposalAdded</code>, <code>ProposalCreated</code>, <code>ProposalQueued</code>, <code>ProposalScheduled</code>, <code>ProposalSubmitted</code>, <code>QueueTransaction</code>, <code>SafeTxProposed</code>, <code>SpellPlotted</code>, <code>StartVote</code>, <code>UpgradePending</code>.</li>
+<li><b>Cancelled before they ran</b>: <code>CancelTransaction</code>, <code>Cancelled</code>, <code>ProposalCanceled</code>, <code>ProposalDestroyed</code>.</li>
+<li><b>Everything else</b> (19): <code>Deployed</code> 6, <code>SolverAdded</code> 4, <code>SolverRemoved</code> 4, <code>Lift</code> 2, <code>RoleGranted</code> 1, <code>UnpausableAdminAdded</code> 1, <code>UnpausableAdminRemoved</code> 1.</li>
+</ul><p>These count events, not proposals: one proposal can appear as created, queued and executed. The counts cover the watch list and nothing else, so they describe these contracts, not DeFi as a whole. A contract with no events emitted none; that says nothing about what happened off-chain. Events are decoded from public chain state with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>; the watch list and the poller are in the <a href="https://github.com/imal1ice/admin-feed">repository</a>, and the catalog of what is decoded is in the <a href="../control/methodology.html">methodology</a>.</p>
+<h2>Cite or reuse</h2><p>The same figures are in <a href="2026-10.json">2026-10.json</a>, generated from the same data as this page. To cite: <em>imal1ice, &ldquo;DeFi admin activity: October 2026&rdquo;, admin-feed monthly digest, https://imal1ice.github.io/admin-feed/digest/2026-10.html</em>.</p>
+<footer><a href="2026-09.html">&larr; September 2026</a> &middot; <a href="2026-11.html">November 2026 &rarr;</a> &middot; <a href="./">All months</a> &middot; <a href="../">Live feed</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../blog/">Blog</a>. Read from the chain with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>.</footer></body></html>
