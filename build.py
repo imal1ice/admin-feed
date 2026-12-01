@@ -45,11 +45,33 @@ MAX_RSS = 100
 XML_ILLEGAL = re.compile("[^\\t\\n\\r\\x20-\\ud7ff\\ue000-\\ufffd\\U00010000-\\U0010ffff]")
 
 
+LIDO_EPT = "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316"     # Lido's Emergency Protected Timelock (Ethereum)
+_UNDECODED_CANCEL = re.compile(r"^ProposalCanceled\(uint256\) in a layout ownerwatch cannot decode .*?indexed: (0x[0-9a-fA-F]{64})")
+
+
+def relabel(rows: list[dict]) -> None:
+    """Correct two labels written by ownerwatch up to 0.16.0, in place. The stored lines are left as they were; guids do
+    not depend on source or message, so nothing a reader has already seen changes identity.
+
+    - ProposalExecuted(uint256 indexed) is the same on the wire for Lido's Emergency Protected Timelock and for a
+      Governor that indexes the proposal id (Aave Governance V3), and 0.16.0 named them all after the former.
+    - ProposalCanceled(uint256 indexed) was raised undecoded; the proposal id is the indexed topic."""
+    for r in rows:
+        if (r.get("source") == "EmergencyProtectedTimelock" and r.get("event") == "ProposalExecuted"
+                and (r.get("contract") or "").lower() != LIDO_EPT.lower()):
+            r["source"] = "Governor"
+            r["message"] = str(r.get("message", "")).removeprefix("timelock ")
+        m = _UNDECODED_CANCEL.match(str(r.get("message", ""))) if r.get("event") == "ProposalCanceled" else None
+        if m:
+            r["message"] = f"proposal {int(m.group(1), 16)} cancelled"
+
+
 def load() -> list[dict]:
     if not ALERTS.exists():
         return []
     rows = [json.loads(l) for l in ALERTS.read_text(encoding="utf-8").splitlines() if l.strip()]
     assign_guids(rows)
+    relabel(rows)
     rows.sort(key=lambda r: (r.get("ts", ""), r.get("block", 0)), reverse=True)
     return rows
 

@@ -18,6 +18,29 @@ def alert(**kw):
     return {**row, **kw}
 
 
+class Relabel(unittest.TestCase):
+    def test_an_indexed_governor_execution_is_not_named_after_lidos_timelock(self):
+        aave = alert(event="ProposalExecuted", source="EmergencyProtectedTimelock", message="timelock proposal 537 executed",
+                     contract="0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7")
+        lido = alert(event="ProposalExecuted", source="EmergencyProtectedTimelock", message="timelock proposal 7 executed",
+                     contract=build.LIDO_EPT)
+        rows = [aave, lido]
+        build.assign_guids(rows)
+        guids = [r["guid"] for r in rows]
+        build.relabel(rows)
+        self.assertEqual((aave["source"], aave["message"]), ("Governor", "proposal 537 executed"))
+        self.assertEqual((lido["source"], lido["message"]), ("EmergencyProtectedTimelock", "timelock proposal 7 executed"))
+        self.assertEqual([r["guid"] for r in rows], guids)
+
+    def test_an_undecoded_cancellation_gets_its_proposal_number(self):
+        raw = ("ProposalCanceled(uint256) in a layout ownerwatch cannot decode (LogTopicError); indexed: 0x" + "0" * 61 + "222; data: 0x")
+        r = alert(event="ProposalCanceled", source="Governor", message=raw)
+        other = alert(event="ProposalCanceled", source="Governor", message="proposal 12 cancelled")
+        build.relabel([r, other])
+        self.assertEqual(r["message"], "proposal 546 cancelled")
+        self.assertEqual(other["message"], "proposal 12 cancelled")
+
+
 class Digest(unittest.TestCase):
     def rows(self):
         safe = dict(contract="0x" + "5a" * 20, label="Treasury <Safe>", source="Safe", severity="critical")
