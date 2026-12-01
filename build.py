@@ -401,7 +401,8 @@ SITEMAP_PAGES = ["", "transparency.html", "disclosures.html", "diamonds.html", "
 
 def render_sitemap() -> str:
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>" for p in SITEMAP_PAGES)
+    pages = SITEMAP_PAGES + [f"blog/{post['slug']}.html" for post in BLOG_POSTS]    # each post, not only the index
+    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>" for p in pages)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n"
 
 
@@ -521,6 +522,72 @@ def render_diamonds() -> str:
 
 # ---- blog (reputation funnel; posts are hand-authored HTML bodies) ----
 BLOG_POSTS = [
+    {
+        "slug": "who-can-cancel-the-timelock",
+        "title": "A timelock is only as good as who can cancel it",
+        "date": "2026-12-01",
+        "desc": "A control disclosure can match the chain on every record and still say nothing about who can schedule, execute and cancel on the timelock guarding every upgrade. An outside test of my own checker showed exactly that. What the gap is, how to read it on any timelock, and what I changed.",
+        "body": """
+<p>A 24-hour timelock sounds like a guarantee: any upgrade sits on-chain, visible to everyone, for a day before it can run. It is a guarantee of exactly one thing &mdash; that the change cannot run <em>early</em>. Whether anyone can <em>stop</em> it is a separate question, with a separate answer on-chain that almost nobody reads.</p>
+<p>I found out how easy that question is to skip from my own tool.</p>
+
+<h2>A disclosure that passed, and what it left out</h2>
+<p>I maintain <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>, which drafts and checks <a href="../disclosures.html">control disclosures</a>: a machine-checkable file stating who can change a protocol's contracts, verified record by record against the chain. Recently someone I don't know ran it against a live token and published the files and the exact commands (they are credited in the <a href="https://github.com/imal1ice/ownerwatch/blob/main/CHANGELOG.md">changelog</a>). I am not naming the token; the shape is what matters.</p>
+<p>The disclosure my tool drafted checked clean: <strong>13 records verified, 0 mismatches, 0 undisclosed powers</strong>. It said, correctly, that upgrades and ownership sit behind two timelocks with a 24-hour delay each.</p>
+<p>What it did not say: <strong>one address was the only proposer, the only executor and the only canceller on both timelocks.</strong> I replayed the role logs myself and it held. Within the 24-hour window, the only address that could cancel a queued operation was the address that queued it.</p>
+<p>Nothing in the file was false. It passed because of what &ldquo;complete&rdquo; meant: my checker looked for undeclared control on the <em>declared components</em>, and a timelock appeared in the file as a controller with a delay &mdash; not as a component with roles of its own. The file told the truth and left out the part that decides what the delay is worth.</p>
+
+<h2>What a timelock's roles actually decide</h2>
+<p>In OpenZeppelin's <code>TimelockController</code>, the one many protocols deploy, three roles do the work:</p>
+<ul>
+<li><strong>PROPOSER_ROLE</strong> schedules an operation. It starts the clock.</li>
+<li><strong>EXECUTOR_ROLE</strong> runs it once the delay has passed. Granted to the zero address, it is open: anyone can execute a matured operation.</li>
+<li><strong>CANCELLER_ROLE</strong> cancels a pending operation before it runs.</li>
+</ul>
+<p>Two details in the contract matter more than they look. First, the constructor grants the canceller role to <em>every proposer</em> by default. Unless a team adds a separate canceller, the only parties who can stop a queued operation are parties who can queue one. Second, the timelock administers its own roles, but the constructor accepts an optional outside admin that can grant and revoke roles <em>with no delay</em>. OpenZeppelin's own comment says that admin should be renounced after setup. Whether it was is a fact you can read.</p>
+<p>So ask what your options are during the delay if a bad operation is queued. If an independent party holds the canceller role, or the executor is a separate party that can decline to run it, a bad operation can be stopped on-chain. If the same address schedules, cancels and executes, the delay is an exit window and nothing more: you can leave, you cannot stop it. That is still worth having &mdash; I am not saying such a timelock is useless. But &ldquo;24-hour timelock&rdquo; and &ldquo;24-hour timelock that only its proposer can cancel&rdquo; are different guarantees, and the first phrase does not tell you which one you have.</p>
+<p>One caution on reading it: the chain shows an address, not how its key is held. One address holding all three roles may be a laptop or a custody setup with its own approvals. The chain cannot tell you which. It only shows that nothing <em>on-chain</em> separates scheduling from cancelling.</p>
+
+<h2>Read it on any timelock</h2>
+<p>Point a read-only tool at the contract you depend on. It walks up to the timelocks above it and replays their role grants, so you see every holder, not only the ones someone named:</p>
+<pre>pip install ownerwatch
+ownerwatch probe --roles-from-logs --rpc https://ethereum-rpc.publicnode.com &lt;contract&gt;</pre>
+<p>Or by hand, with <code>cast</code>, for an address you already suspect:</p>
+<pre>cast call &lt;timelock&gt; "getMinDelay()(uint256)" --rpc-url &lt;rpc&gt;
+cast call &lt;timelock&gt; "hasRole(bytes32,address)(bool)" $(cast keccak "CANCELLER_ROLE") &lt;address&gt; --rpc-url &lt;rpc&gt;</pre>
+<p><code>hasRole</code> only answers for an address you ask about. Listing every holder takes the <code>RoleGranted</code> and <code>RoleRevoked</code> logs, which is what the replay does.</p>
+<p>Four questions to answer from the output:</p>
+<ul>
+<li>Who can cancel &mdash; and is it anyone other than who can schedule?</li>
+<li>Is the proposer a multisig, or a single address?</li>
+<li>Is the executor open, a multisig, or the proposer again?</li>
+<li>Does any address other than the timelock itself hold its admin role?</li>
+</ul>
+
+<h2>What I changed</h2>
+<p>A checker that passes this silently is not doing its job, so I fixed it the day I read the report:</p>
+<ul>
+<li><code>disclosure draft</code> now declares every timelock in the control graph as a component of its own, with whoever can schedule, execute and cancel on it written into the file. On the same token the draft now checks 23 records instead of 13, and the address holding all three roles is in the disclosure.</li>
+<li><code>disclosure check</code> no longer passes the old shape without comment. A timelock that appears only as a controller is listed as out of scope, with what the chain shows on it:</li>
+</ul>
+<pre>ok 13 &middot; mismatch 0 &middot; unverifiable 0 &middot; undisclosed 0 &middot; out of scope 2
+
+OUT OF SCOPE timelock 0x&hellip; (delay 86400s) is a node, not a declared component: who can schedule,
+execute and cancel on it is not part of this disclosure. On-chain: DEFAULT_ADMIN_ROLE 0x&hellip; (TIMELOCK);
+PROPOSER_ROLE 0x&hellip; (EOA); CANCELLER_ROLE 0x&hellip; (EOA); EXECUTOR_ROLE 0x&hellip; (EOA)</pre>
+<p>It is a note by default, so a disclosure written earlier keeps passing; <code>--strict</code> turns it into a failure. Both changes are on the main branch, ahead of the next release:</p>
+<pre>pip install git+https://github.com/imal1ice/ownerwatch.git
+ownerwatch disclosure draft &lt;contract&gt; --rpc https://ethereum-rpc.publicnode.com --name "My protocol" &gt; disclosure.json
+ownerwatch disclosure check disclosure.json --rpc https://ethereum-rpc.publicnode.com --strict</pre>
+
+<h2>The wider point</h2>
+<p>A disclosure is a claim with a scope. &ldquo;Everything in this file matches the chain&rdquo; and &ldquo;this file covers everything that matters&rdquo; are different statements, and a green check only ever proves the first. Any disclosure format &mdash; mine included &mdash; has to say what &ldquo;complete&rdquo; covers, and a reader has to check whether the contract every upgrade passes through is inside that boundary.</p>
+<p>It took a stranger running the tool on a real contract to show me where mine stopped. That is the argument for publishing the checker and the files rather than the conclusion.</p>
+
+<h2>If you want the full map</h2>
+<p>The tool is free and MIT-licensed, and everything above can be reproduced with it. If you would rather have the whole control surface of a deployment read for you &mdash; every owner, admin, role holder, Safe signer and timelock role, each privileged power proven by simulation at a pinned block &mdash; <a href="https://github.com/imal1ice/ownerwatch/blob/main/docs/one-time-review.md">that is the review I do</a>.</p>
+"""
+    },
     {
         "slug": "who-controls-36-defi",
         "title": "I read who controls 36 DeFi protocols. Here's the scoreboard.",
