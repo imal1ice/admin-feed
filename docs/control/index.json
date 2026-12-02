@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T02:35:27Z",
+ "generated": "2026-12-02T04:35:01Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -1162,11 +1162,11 @@
   "lido": {
    "name": "Lido DAO",
    "source": "https://docs.lido.fi/deployed-contracts/",
-   "value": "6 control changes \u00b7 3 governance executions in 90 days",
+   "value": "8 control changes \u00b7 3 governance executions in 90 days",
    "note": "Executions are counted when Lido's Emergency Protected Timelock executes a proposal; the Aragon vote that submitted it is not counted again.",
    "updatedAt": "2026-12-02",
-   "lastEvent": "2026-11-27",
-   "controlChanges": 6,
+   "lastEvent": "2026-12-02",
+   "controlChanges": 8,
    "governanceExecutions": 3,
    "window": {
     "days": 90,
@@ -1218,8 +1218,8 @@
      "label": "Reseal committee",
      "type": "safe",
      "since": "2026-10-28",
-     "events": 2,
-     "last": "2026-10-30"
+     "events": 4,
+     "last": "2026-12-02"
     },
     {
      "address": "0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
@@ -1231,6 +1231,22 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-02",
+     "label": "Lido Reseal committee (Safe)",
+     "event": "RemovedOwner",
+     "kind": "control change",
+     "message": "Safe owner removed 0xFe45baf0F18c207152A807c1b05926583CFE2e4b",
+     "tx": "https://etherscan.io/tx/0x0a87bd8dfc27fdd6f886623ffc6f9b51b5d4a4fe1f8ee993d6377bf7e66b3026"
+    },
+    {
+     "date": "2026-12-02",
+     "label": "Lido Reseal committee (Safe)",
+     "event": "AddedOwner",
+     "kind": "control change",
+     "message": "Safe owner added 0x2FDE5A00c293102Bb4d0C95744f8fA956f418ac3",
+     "tx": "https://etherscan.io/tx/0x0a87bd8dfc27fdd6f886623ffc6f9b51b5d4a4fe1f8ee993d6377bf7e66b3026"
+    },
     {
      "date": "2026-11-27",
      "label": "Lido Emergency Protected Timelock",
@@ -1294,14 +1310,6 @@
      "kind": "governance execution",
      "message": "timelock proposal 15 executed",
      "tx": "https://etherscan.io/tx/0x59a768998d7ab2271285a08b4d498813c0de61e69525703e3b50e67d191b3bf8"
-    },
-    {
-     "date": "2026-09-25",
-     "label": "Lido Emergency Protected Timelock",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "timelock proposal 14 executed",
-     "tx": "https://etherscan.io/tx/0x2aac8dd013e5284a39a08c3ca463862aa22b06b3c1253390a4fc806d0bca6a9e"
     }
    ],
    "system": "lido-dao",
