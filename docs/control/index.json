@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T15:20:37Z",
+ "generated": "2026-12-02T16:35:17Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -778,12 +778,12 @@
   "curve": {
    "name": "Curve DAO",
    "source": "https://docs.curve.finance/user/deployments",
-   "value": "4 control changes \u00b7 32 governance executions in 90 days",
+   "value": "4 control changes \u00b7 34 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-02",
    "lastEvent": "2026-12-02",
    "controlChanges": 4,
-   "governanceExecutions": 32,
+   "governanceExecutions": 34,
    "window": {
     "days": 90,
     "from": "2026-09-03"
@@ -794,7 +794,7 @@
      "label": "Ownership voting",
      "type": "aragon-voting",
      "since": "2026-10-28",
-     "events": 32,
+     "events": 34,
      "last": "2026-12-02"
     },
     {
@@ -815,6 +815,22 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-02",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1531 executed",
+     "tx": "https://etherscan.io/tx/0x19b3586cee372c275e57c03d6b10a9c8fd1b0b86cefa0ef3abdeb733a65e30da"
+    },
+    {
+     "date": "2026-12-02",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1533 executed",
+     "tx": "https://etherscan.io/tx/0x8874a800ca29b0b33eed76cdf70b30f5e49fefeb25798013b851d8666334257b"
+    },
     {
      "date": "2026-12-02",
      "label": "Curve Ownership voting",
@@ -878,22 +894,6 @@
      "kind": "governance execution",
      "message": "Aragon vote 1522 executed",
      "tx": "https://etherscan.io/tx/0xdb5af10a50a934bbd4ad3dfd78e357b88198e406345786240b272e27ce510488"
-    },
-    {
-     "date": "2026-11-16",
-     "label": "Curve Ownership voting",
-     "event": "ExecuteVote",
-     "kind": "governance execution",
-     "message": "Aragon vote 1521 executed",
-     "tx": "https://etherscan.io/tx/0x1c6fc80ccf9d4b80dcfbe3cc2b0d71224fd257a8616ea504f55b4478907d2b09"
-    },
-    {
-     "date": "2026-11-16",
-     "label": "Curve Ownership voting",
-     "event": "ExecuteVote",
-     "kind": "governance execution",
-     "message": "Aragon vote 1520 executed",
-     "tx": "https://etherscan.io/tx/0xc3a2bf413611cc33c85d676acee71f564eaeaa6c894082bc12df05443d8557f3"
     }
    ],
    "system": "curve-dao",
