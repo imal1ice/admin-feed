@@ -1022,13 +1022,13 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid va
 POST_TEMPLATE = _BLOG_HEAD + """<p class="sub"><a href="./">imal1ice &mdash; notes on who controls your protocol</a> &middot; %%DATE%%</p>
 <h1>%%TITLE%%</h1>
 %%BODY%%
-<footer>Free, MIT-licensed tooling: <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> &middot; <a href="../diamonds.html">Who can upgrade your diamond?</a> &middot; <a href="../transparency.html">Control surface at a glance</a> &middot; <a href="./">more notes</a><br>&mdash; imal1ice</footer>
+<footer>Free, MIT-licensed tooling: <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a> &middot; <a href="../diamonds.html">Who can upgrade your diamond?</a> &middot; <a href="../transparency.html">Control surface at a glance</a> &middot; <a href="../digest/">Monthly digest</a> &middot; <a href="./">more notes</a><br>&mdash; imal1ice</footer>
 </body></html>"""
 
 BLOG_INDEX_TEMPLATE = _BLOG_HEAD + """<h1>imal1ice</h1>
 <p class="sub">Notes on who really controls your protocol &mdash; the owners, admins, Safe signers, timelocks and upgrade gates above the code. By the author of <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>.</p>
 %%LIST%%
-<footer><a href="./../">admin-feed</a> &middot; <a href="../diamonds.html">Who can upgrade your diamond?</a> &middot; <a href="../transparency.html">Control surface at a glance</a> &middot; <a href="rss.xml">RSS</a> &middot; <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a></footer>
+<footer><a href="./../">admin-feed</a> &middot; <a href="../diamonds.html">Who can upgrade your diamond?</a> &middot; <a href="../transparency.html">Control surface at a glance</a> &middot; <a href="../digest/">Monthly digest</a> &middot; <a href="rss.xml">RSS</a> &middot; <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a></footer>
 </body></html>"""
 
 
