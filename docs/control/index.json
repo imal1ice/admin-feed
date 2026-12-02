@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T12:35:25Z",
+ "generated": "2026-12-02T14:35:31Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -902,12 +902,12 @@
   "euler": {
    "name": "Euler DAO",
    "source": "https://github.com/euler-xyz/euler-interfaces/blob/master/addresses/1/GovernorAddresses.json",
-   "value": "9 control changes in 90 days",
+   "value": "11 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
    "updatedAt": "2026-12-02",
-   "lastEvent": "2026-11-28",
-   "controlChanges": 9,
-   "governanceExecutions": 0,
+   "lastEvent": "2026-12-02",
+   "controlChanges": 11,
+   "governanceExecutions": 1,
    "window": {
     "days": 90,
     "from": "2026-09-03"
@@ -918,8 +918,8 @@
      "label": "eVaultFactory timelock",
      "type": "timelock",
      "since": "2026-10-28",
-     "events": 0,
-     "last": null
+     "events": 2,
+     "last": "2026-12-02"
     },
     {
      "address": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
@@ -939,6 +939,22 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-02",
+     "label": "Euler eVaultFactory timelock",
+     "event": "RoleGranted",
+     "kind": "control change",
+     "message": "role 0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783 granted to 0xA5FBDfAFB99f05078D2fd8F499497FfF2AAB557f by 0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+     "tx": "https://etherscan.io/tx/0x0930b57399c922a6afd6d54c33eef5a2e7c0a08f2d2a1ec90add821b49feb138"
+    },
+    {
+     "date": "2026-12-02",
+     "label": "Euler eVaultFactory timelock",
+     "event": "RoleRevoked",
+     "kind": "control change",
+     "message": "role 0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783 revoked from 0xb3b84e8320250Afe7a5fb313Ee32B52982b73c53 by 0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+     "tx": "https://etherscan.io/tx/0x0930b57399c922a6afd6d54c33eef5a2e7c0a08f2d2a1ec90add821b49feb138"
+    },
     {
      "date": "2026-11-28",
      "label": "Euler DAO multisig (Safe)",
@@ -1001,14 +1017,6 @@
      "event": "RemovedOwner",
      "kind": "control change",
      "message": "Safe owner removed 0x6901bECf23cf23C3866CaE6D8612f04358a4fc9a",
-     "tx": "https://etherscan.io/tx/0xacba2d2ed400466bdc59606a84fe2ebe1cdac1e4727531fbcecf122edf1a1904"
-    },
-    {
-     "date": "2026-11-28",
-     "label": "Euler DAO multisig (Safe)",
-     "event": "RemovedOwner",
-     "kind": "control change",
-     "message": "Safe owner removed 0x48f40Fc9AC1C72e1EE36EFF6521dA8068fCcb51e",
      "tx": "https://etherscan.io/tx/0xacba2d2ed400466bdc59606a84fe2ebe1cdac1e4727531fbcecf122edf1a1904"
     }
    ],
