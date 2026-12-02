@@ -71,6 +71,12 @@ class Digest(unittest.TestCase):
         self.assertEqual(d["otherEvents"], {"SolverAdded": 1})
 
     def test_page_and_json_agree_and_on_chain_text_is_escaped(self):
+        with mock.patch.object(build, "DIGEST_JSON", False):       # as published: pages and RSS, no JSON files
+            pages_only = build.render_digests(self.rows(), today="2026-12-01")
+        self.assertEqual(sorted(pages_only), ["digest/2026-10.html", "digest/2026-11.html", "digest/index.html", "digest/rss.xml"])
+        self.assertNotIn(".json", pages_only["digest/2026-11.html"] + pages_only["digest/index.html"])
+        self.assertIn("To cite:", pages_only["digest/2026-11.html"])
+        self.enterContext(mock.patch.object(build, "DIGEST_JSON", True))
         out = build.render_digests(self.rows(), today="2026-12-01")
         self.assertEqual(sorted(out), ["digest/2026-10.html", "digest/2026-10.json", "digest/2026-11.html", "digest/2026-11.json",
                                        "digest/index.html", "digest/latest.json", "digest/rss.xml"])

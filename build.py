@@ -545,6 +545,9 @@ def render_diamonds() -> str:
 
 # ---- monthly digest (a citeable, self-updating record: one page and one JSON file per complete month) ----
 DIGEST_FIRST = "2026-08"     # the first full calendar month the feed covers (it starts 2026-07-30)
+# The digest is published as pages and an RSS feed. A machine-readable JSON form of the feed was declined (D35, 2026-11-08),
+# so the per-month JSON files stay off until that changes (D73); the data structure is still what the pages are rendered from.
+DIGEST_JSON = False
 WATCHLIST = ROOT / "ownerwatch.yaml"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 # What each count means, by event name. One proposal can appear in several classes over its life (created, queued,
@@ -725,12 +728,12 @@ def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
     desc = digest_desc(d)
     out = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<title>{e(d["title"])}</title><meta name="description" content="{e(desc, quote=True)}">'
-           f'<link rel="alternate" type="application/json" href="{month}.json">'
+           + (f'<link rel="alternate" type="application/json" href="{month}.json">' if DIGEST_JSON else "") +
            f'<link rel="alternate" type="application/rss+xml" title="admin-feed monthly digest" href="rss.xml">'
            f'{head_extra(d["title"], desc, d["url"])}{_DIGEST_STYLE}</head><body>',
            f'<h1>{e(d["title"])}</h1>',
-           f'<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="./">all months</a> &middot; '
-           f'<a href="{month}.json">this month as JSON</a></p>',
+           f'<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="./">all months</a>'
+           + (f' &middot; <a href="{month}.json">this month as JSON</a>' if DIGEST_JSON else "") + "</p>",
            f'<p>The <a href="../">admin-feed</a> watches the control contracts of major DeFi protocols &mdash; timelocks, governors, treasuries '
            f'and owner multisigs, {d["watchedAddresses"]} contracts and Safes on Ethereum, Arbitrum, Optimism and Base &mdash; and records every '
            f'admin-surface event they emit. This is what it recorded in {month_name(month)}. Every figure is a count of on-chain events, '
@@ -785,7 +788,8 @@ def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
         name = f'<a href="{base}/address/{e(c["address"])}">{e(c["label"])}</a>' if base and c["address"].startswith("0x") else e(c["label"])
         out.append(f'<tr><td>{name}</td><td>{e(c["chain"])}</td><td class="n">{c["events"]}</td></tr>')
     quiet = len(d["byContract"]) - 12
-    out.append("</table>" + (f"<p>{_plural(quiet, 'more contract')} had events this month; the full list is in the JSON.</p>" if quiet > 0 else ""))
+    out.append("</table>" + (f"<p>{_plural(quiet, 'more contract')} had events this month"
+                             + ("; the full list is in the JSON" if DIGEST_JSON else "") + ".</p>" if quiet > 0 else ""))
     out.append("<p>By chain: " + ", ".join(f"{e(k)} {v}" for k, v in d["byChain"].items()) + ".</p>")
 
     out.append("<h2>How to read these numbers</h2><ul>")
@@ -799,8 +803,9 @@ def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
                '<a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>; the watch list and the poller are in the '
                '<a href="https://github.com/imal1ice/admin-feed">repository</a>, and the catalog of what is decoded is in the '
                '<a href="../control/methodology.html">methodology</a>.</p>')
-    out.append(f'<h2>Cite or reuse</h2><p>The same figures are in <a href="{month}.json">{month}.json</a>, generated from the same data as this page. '
-               f'To cite: <em>imal1ice, &ldquo;{e(d["title"])}&rdquo;, admin-feed monthly digest, {e(d["url"])}</em>.</p>')
+    out.append("<h2>Cite</h2><p>"
+               + (f'The same figures are in <a href="{month}.json">{month}.json</a>, generated from the same data as this page. ' if DIGEST_JSON else "")
+               + f'To cite: <em>imal1ice, &ldquo;{e(d["title"])}&rdquo;, admin-feed monthly digest, {e(d["url"])}</em>.</p>')
     nav = [f'<a href="{prev["month"]}.html">&larr; {month_name(prev["month"])}</a>' if prev else "",
            f'<a href="{nxt}.html">{month_name(nxt)} &rarr;</a>' if nxt else ""]
     out.append("<footer>" + " &middot; ".join(x for x in (*nav, '<a href="./">All months</a>', '<a href="rss.xml">Digest RSS</a>',
@@ -817,16 +822,18 @@ def render_digests(rows: list[dict], today: str | None = None, states: dict | No
     out = {}
     for i, d in enumerate(data):
         out[f"digest/{d['month']}.html"] = render_digest(d, data[i - 1] if i else None, months[i + 1] if i + 1 < len(months) else None)
-        out[f"digest/{d['month']}.json"] = json.dumps(d, indent=1)
+        if DIGEST_JSON:
+            out[f"digest/{d['month']}.json"] = json.dumps(d, indent=1)
     title = "DeFi admin activity, month by month"
-    desc = "A monthly record of admin-surface events on major DeFi control contracts: multisig signer changes, executed and queued privileged actions, cancellations. Each figure links to its transactions; each month is also published as JSON."
+    desc = "A monthly record of admin-surface events on major DeFi control contracts: multisig signer changes, executed and queued privileged actions, cancellations. Each figure links to its transactions."
     idx = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<title>{title}</title><meta name="description" content="{html.escape(desc, quote=True)}">'
            '<link rel="alternate" type="application/rss+xml" title="admin-feed monthly digest" href="rss.xml">'
            f'{head_extra(title, desc, SITE + "digest/")}{_DIGEST_STYLE}</head><body>',
            f"<h1>{title}</h1>",
-           '<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="latest.json">latest month as JSON</a> '
-           '&middot; <a href="rss.xml">RSS (one entry a month)</a></p>',
+           '<p class="sub">Monthly digest of the <a href="../">admin-feed</a>'
+           + (' &middot; <a href="latest.json">latest month as JSON</a>' if DIGEST_JSON else "")
+           + ' &middot; <a href="rss.xml">RSS (one entry a month)</a></p>',
            "<p>What the admin-feed recorded on the control contracts it watches, one page per complete month. Counts of on-chain events, "
            "each linked to its transaction; a record, not a judgement about any project.</p>",
            '<table><tr><th>Month</th><th class="n">Events</th><th class="n">Multisigs that changed signers</th><th class="n">Executed</th>'
@@ -842,7 +849,7 @@ def render_digests(rows: list[dict], today: str | None = None, states: dict | No
                '<footer><a href="../">Live feed</a> &middot; <a href="rss.xml">Digest RSS</a> &middot; <a href="../blog/">Blog</a>. '
                'Read from the chain with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>.</footer></body></html>')
     out["digest/index.html"] = "\n".join(idx)
-    if data:
+    if data and DIGEST_JSON:
         out["digest/latest.json"] = json.dumps(data[-1], indent=1)
     # one feed entry per month, dated the first day after the month ends, so a reader can follow the series with no account
     items = []
