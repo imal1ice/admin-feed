@@ -73,7 +73,12 @@ class Digest(unittest.TestCase):
     def test_page_and_json_agree_and_on_chain_text_is_escaped(self):
         out = build.render_digests(self.rows(), today="2026-12-01")
         self.assertEqual(sorted(out), ["digest/2026-10.html", "digest/2026-10.json", "digest/2026-11.html", "digest/2026-11.json",
-                                       "digest/index.html", "digest/latest.json"])
+                                       "digest/index.html", "digest/latest.json", "digest/rss.xml"])
+        items = ET.fromstring(out["digest/rss.xml"]).findall("channel/item")
+        self.assertEqual([i.find("title").text for i in items], ["DeFi admin activity: November 2026", "DeFi admin activity: October 2026"])
+        self.assertEqual(items[0].find("pubDate").text, "Tue, 01 Dec 2026 00:00:00 +0000")       # the day after the month ends
+        self.assertEqual(items[0].find("link").text, build.SITE + "digest/2026-11.html")
+        self.assertIn("7 admin-surface events", items[0].find("description").text)
         d = json.loads(out["digest/2026-11.json"])
         self.assertEqual(json.loads(out["digest/latest.json"]), d)
         page = out["digest/2026-11.html"]

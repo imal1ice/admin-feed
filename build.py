@@ -711,15 +711,22 @@ def _plural(n: int, word: str) -> str:
     return f"{n} {word}" + ("" if n == 1 else "s")
 
 
+def digest_desc(d: dict) -> str:
+    """One sentence with the month's headline figures: the page's description and its feed entry."""
+    t = d["totals"]
+    return (f"{t['events']} admin-surface events on {d['watchedAddresses']} watched control contracts and Safes in {month_name(d['month'])}: "
+            f"{_plural(d['safesWithSignerChanges'], 'Safe')} changed signers, {t['executed']} privileged "
+            f"actions executed, {t['queuedOrProposed']} queued or proposed. Each one links to its transaction.")
+
+
 def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
     e = html.escape
     t, month = d["totals"], d["month"]
-    desc = (f"{t['events']} admin-surface events on {d['watchedAddresses']} watched control contracts and Safes in {month_name(month)}: "
-            f"{_plural(d['safesWithSignerChanges'], 'Safe')} changed signers, {t['executed']} privileged "
-            f"actions executed, {t['queuedOrProposed']} queued or proposed. Each one links to its transaction.")
+    desc = digest_desc(d)
     out = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<title>{e(d["title"])}</title><meta name="description" content="{e(desc, quote=True)}">'
            f'<link rel="alternate" type="application/json" href="{month}.json">'
+           f'<link rel="alternate" type="application/rss+xml" title="admin-feed monthly digest" href="rss.xml">'
            f'{head_extra(d["title"], desc, d["url"])}{_DIGEST_STYLE}</head><body>',
            f'<h1>{e(d["title"])}</h1>',
            f'<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="./">all months</a> &middot; '
@@ -796,8 +803,8 @@ def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
                f'To cite: <em>imal1ice, &ldquo;{e(d["title"])}&rdquo;, admin-feed monthly digest, {e(d["url"])}</em>.</p>')
     nav = [f'<a href="{prev["month"]}.html">&larr; {month_name(prev["month"])}</a>' if prev else "",
            f'<a href="{nxt}.html">{month_name(nxt)} &rarr;</a>' if nxt else ""]
-    out.append("<footer>" + " &middot; ".join(x for x in (*nav, '<a href="./">All months</a>', '<a href="../">Live feed</a>',
-                                                          '<a href="../feed.xml">RSS</a>', '<a href="../blog/">Blog</a>') if x)
+    out.append("<footer>" + " &middot; ".join(x for x in (*nav, '<a href="./">All months</a>', '<a href="rss.xml">Digest RSS</a>',
+                                                          '<a href="../">Live feed</a>', '<a href="../blog/">Blog</a>') if x)
                + ". Read from the chain with <a href=\"https://github.com/imal1ice/ownerwatch\">ownerwatch</a>.</footer></body></html>")
     return "\n".join(out)
 
@@ -815,9 +822,11 @@ def render_digests(rows: list[dict], today: str | None = None, states: dict | No
     desc = "A monthly record of admin-surface events on major DeFi control contracts: multisig signer changes, executed and queued privileged actions, cancellations. Each figure links to its transactions; each month is also published as JSON."
     idx = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<title>{title}</title><meta name="description" content="{html.escape(desc, quote=True)}">'
+           '<link rel="alternate" type="application/rss+xml" title="admin-feed monthly digest" href="rss.xml">'
            f'{head_extra(title, desc, SITE + "digest/")}{_DIGEST_STYLE}</head><body>',
            f"<h1>{title}</h1>",
-           '<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="latest.json">latest month as JSON</a></p>',
+           '<p class="sub">Monthly digest of the <a href="../">admin-feed</a> &middot; <a href="latest.json">latest month as JSON</a> '
+           '&middot; <a href="rss.xml">RSS (one entry a month)</a></p>',
            "<p>What the admin-feed recorded on the control contracts it watches, one page per complete month. Counts of on-chain events, "
            "each linked to its transaction; a record, not a judgement about any project.</p>",
            '<table><tr><th>Month</th><th class="n">Events</th><th class="n">Multisigs that changed signers</th><th class="n">Executed</th>'
@@ -830,11 +839,25 @@ def render_digests(rows: list[dict], today: str | None = None, states: dict | No
     idx.append("</table><p>Months before November 2026 were read from chain history when the watch list was assembled in late October 2026; "
                "later months are recorded by the poller as it runs. Queued Safe transactions come from the Safe Transaction Service and are only seen live, "
                "so they are absent from the months read from history.</p>"
-               '<footer><a href="../">Live feed</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../blog/">Blog</a>. '
+               '<footer><a href="../">Live feed</a> &middot; <a href="rss.xml">Digest RSS</a> &middot; <a href="../blog/">Blog</a>. '
                'Read from the chain with <a href="https://github.com/imal1ice/ownerwatch">ownerwatch</a>.</footer></body></html>')
     out["digest/index.html"] = "\n".join(idx)
     if data:
         out["digest/latest.json"] = json.dumps(data[-1], indent=1)
+    # one feed entry per month, dated the first day after the month ends, so a reader can follow the series with no account
+    items = []
+    for d in reversed(data):
+        y, m = int(d["month"][:4]), int(d["month"][5:7])
+        pub = dt.datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=dt.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+        items.append(f"<item><title>{xml_text(d['title'])}</title><link>{d['url']}</link><guid>{d['url']}</guid>"
+                     f"<pubDate>{pub}</pubDate><description>{xml_text(digest_desc(d))}</description></item>")
+    out["digest/rss.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+                             "<title>admin-feed monthly digest</title>"
+                             f"<link>{SITE}digest/</link>"
+                             "<description>DeFi admin activity, month by month: multisig signer changes, executed and queued "
+                             "privileged actions, cancellations, counted from on-chain events. Each entry is dated the first day "
+                             "after the month it covers.</description>"
+                             + "".join(items) + "</channel></rss>")
     return out
 
 
