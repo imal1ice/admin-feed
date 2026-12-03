@@ -871,6 +871,50 @@ def render_digests(rows: list[dict], today: str | None = None, states: dict | No
 # ---- blog (reputation funnel; posts are hand-authored HTML bodies) ----
 BLOG_POSTS = [
     {
+        "slug": "reading-a-signer-rotation",
+        "title": "Six multisigs changed their signers in November. Here is how to read that.",
+        "date": "2026-12-03",
+        "desc": "In November, six of the 24 multisigs I watch changed who holds their keys; none changed its threshold. What a signer change tells you, what it leaves out, and how to check any Safe yourself.",
+        "body": """
+<p>In November, six of the 24 multisigs I watch changed who holds their keys. None of them changed its threshold. I am not naming them here; the <a href="../digest/2026-11.html">November digest</a> lists each one with its transaction. This note is about how to read a signer change when you see one, because the event tells you less than it seems to.</p>
+
+<h2>What the chain actually records</h2>
+<p>A Safe emits <code>AddedOwner</code>, <code>RemovedOwner</code> and <code>ChangedThreshold</code>. That is all. It does not say why, who the new signer is, or whether the old key was lost, rotated or retired. Everything beyond those three events is context you have to find elsewhere: a governance post, an announcement, or nothing.</p>
+
+<h2>Three questions the events do answer</h2>
+<p><strong>1. Did the threshold move?</strong> In all seven transactions it did not. A swap that keeps &ldquo;5 of 9&rdquo; at &ldquo;5 of 9&rdquo; changes who can sign, not how many must agree.</p>
+<p><strong>2. Did the number of owners move while the threshold stayed?</strong> This is the one that is easy to miss. Adding owners without raising the threshold lowers the share of signers needed: 3 of 5 is more than half, 3 of 7 is less. Removing owners without lowering it raises the share. In four of the seven transactions the owner count ended where it started; in three it did not. Neither direction is wrong. It is a change in the security model that no <code>ChangedThreshold</code> event announces, so you only see it if you compare the counts before and after.</p>
+<p><strong>3. How many seats changed at once?</strong> One seat is a rotation. Most of the seats in one transaction is a different event: afterwards, the group that can sign is largely a new group. November's changes ranged from a single seat to more than half the seats in one transaction. Again, not a judgement: a committee can be replaced for ordinary reasons. But &ldquo;the multisig you reviewed&rdquo; and &ldquo;the multisig that exists now&rdquo; can stop being the same thing in one block.</p>
+
+<h2>How to check a Safe yourself</h2>
+<p>The current threshold and owners, by hand:</p>
+<pre>cast call &lt;safe&gt; "getThreshold()(uint256)" --rpc-url &lt;rpc&gt;
+cast call &lt;safe&gt; "getOwners()(address[])" --rpc-url &lt;rpc&gt;</pre>
+<p>Or in one line, with its modules and guard:</p>
+<pre>pip install ownerwatch
+ownerwatch probe --rpc &lt;rpc&gt; &lt;safe&gt;</pre>
+<p>To look back over a block range for the three events, write a watch config for the Safe and replay it:</p>
+<pre>ownerwatch probe --yaml --rpc &lt;rpc&gt; &lt;safe&gt; &gt; config.yaml
+ownerwatch backfill --config config.yaml --from-block &lt;first&gt; --to-block &lt;last&gt;</pre>
+<p>A signer change prints like this, one entry per event:</p>
+<pre>[CRITICAL] Protocol Safe (0x&hellip;) on ethereum
+Safe.RemovedOwner: Safe owner removed 0x&hellip;
+block &hellip; tx 0x&hellip;
+[CRITICAL] Protocol Safe (0x&hellip;) on ethereum
+Safe.AddedOwner: Safe owner added 0x&hellip;
+block &hellip; tx 0x&hellip;</pre>
+<p>The replay needs an RPC that serves logs over the range you ask for. The same config, run continuously with <code>ownerwatch run --config config.yaml</code>, tells you the next time it happens.</p>
+<p>While you are there, read the modules line. A module enabled on a Safe executes without the signers, so a threshold that looks right says little if one is attached that you have not looked at.</p>
+
+<h2>What I take from it</h2>
+<p>A threshold is a ratio, and half of the ratio can change without the event named after it. If a multisig guards something you depend on, the number to watch is not only &ldquo;5&rdquo;. It is &ldquo;5 of what, held by whom, since when&rdquo;.</p>
+<p>The digest is published every month, each figure linked to its transactions, so anyone can check them: <a href="../digest/">month by month</a>, with an <a href="../digest/rss.xml">RSS feed</a>.</p>
+
+<h2>If you want the full map</h2>
+<p>The tool is free and MIT-licensed, and everything above can be reproduced with it. If you would rather have the whole control surface of a deployment read for you &mdash; every owner, admin, role holder, Safe signer, module and timelock role, each privileged power proven by simulation at a pinned block &mdash; <a href="https://github.com/imal1ice/ownerwatch/blob/main/docs/one-time-review.md">that is the review I do</a>.</p>
+"""
+    },
+    {
         "slug": "who-can-cancel-the-timelock",
         "title": "A timelock is only as good as who can cancel it",
         "date": "2026-12-01",
