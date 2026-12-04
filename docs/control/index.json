@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T09:19:44Z",
+ "generated": "2026-12-04T12:35:41Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -670,11 +670,11 @@
   "cowswap": {
    "name": "CoW DAO",
    "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core",
-   "value": "17 control changes in 90 days",
+   "value": "18 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
    "updatedAt": "2026-12-04",
-   "lastEvent": "2026-11-24",
-   "controlChanges": 17,
+   "lastEvent": "2026-12-04",
+   "controlChanges": 18,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
@@ -686,11 +686,19 @@
      "label": "GPv2AllowListAuthentication",
      "type": "holder",
      "since": "2026-10-28",
-     "events": 17,
-     "last": "2026-11-24"
+     "events": 18,
+     "last": "2026-12-04"
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-04",
+     "label": "CoW GPv2AllowListAuthentication",
+     "event": "SolverAdded",
+     "kind": "control change",
+     "message": "solver added to the allow-list: 0x7660D5A9cDBf8BeeA348E900960BC806207274ed",
+     "tx": "https://etherscan.io/tx/0x8c8b1784d591f3b3659306693dc80575cb770787cede4f98172d64a5f1bd16cb"
+    },
     {
      "date": "2026-11-24",
      "label": "CoW GPv2AllowListAuthentication",
@@ -762,14 +770,6 @@
      "kind": "control change",
      "message": "solver removed from the allow-list: 0x849BBdF910465913272a8262dDA44279a82c5C76",
      "tx": "https://etherscan.io/tx/0xe17e95f2f159b3e2ad9bc3d9cc4e6c68070fa7a181a0bd11a73f3b506e316cfd"
-    },
-    {
-     "date": "2026-10-30",
-     "label": "CoW GPv2AllowListAuthentication",
-     "event": "SolverRemoved",
-     "kind": "control change",
-     "message": "solver removed from the allow-list: 0x6bf97aFe2D2C790999cDEd2a8523009eB8a0823f",
-     "tx": "https://etherscan.io/tx/0xb66da743585d82b7f44f6854f0965673bc11d0c0e43768cbe6c157d9809b39f0"
     }
    ],
    "system": "cow-dao",
