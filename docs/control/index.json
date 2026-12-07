@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T20:08:25Z",
+ "generated": "2026-12-07T22:10:16Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -1026,12 +1026,12 @@
   "fluid": {
    "name": "Fluid governance",
    "source": "https://github.com/Instadapp/fluid-contracts-public/blob/main/deployments/deployments.md",
-   "value": "0 control changes \u00b7 4 governance executions in 90 days",
+   "value": "0 control changes \u00b7 5 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-07",
-   "lastEvent": "2026-11-29",
+   "lastEvent": "2026-12-07",
    "controlChanges": 0,
-   "governanceExecutions": 4,
+   "governanceExecutions": 5,
    "window": {
     "days": 90,
     "from": "2026-09-08"
@@ -1042,19 +1042,35 @@
      "label": "InstaTimelock",
      "type": "timelock",
      "since": "2026-10-28",
-     "events": 4,
-     "last": "2026-11-29"
+     "events": 5,
+     "last": "2026-12-07"
     },
     {
      "address": "0x0204Cd037B2ec03605CFdFe482D8e257C765fA1B",
      "label": "Governor",
      "type": "governor",
      "since": "2026-10-28",
-     "events": 4,
-     "last": "2026-11-29"
+     "events": 5,
+     "last": "2026-12-07"
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-07",
+     "label": "Fluid InstaTimelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x2386DC45AdDed673317eF068992F19421B481F4c value 0 sig 'executePayload(address,string,bytes)' = executePayload(0x8f2e5f83b67082805f8556972f973b9a7bc7587f, execute(), 0x)",
+     "tx": "https://etherscan.io/tx/0x1f648848462fcc9b7fd2add3365e0f921ec398784100c0707a4772b6388f993d"
+    },
+    {
+     "date": "2026-12-07",
+     "label": "Fluid Governor",
+     "event": "ProposalExecuted",
+     "kind": "governance execution",
+     "message": "proposal 144 executed",
+     "tx": "https://etherscan.io/tx/0x1f648848462fcc9b7fd2add3365e0f921ec398784100c0707a4772b6388f993d"
+    },
     {
      "date": "2026-11-29",
      "label": "Fluid InstaTimelock",
