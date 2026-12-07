@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T08:34:05Z",
+ "generated": "2026-12-07T09:54:15Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -778,12 +778,12 @@
   "curve": {
    "name": "Curve DAO",
    "source": "https://docs.curve.finance/user/deployments",
-   "value": "6 control changes \u00b7 35 governance executions in 90 days",
+   "value": "6 control changes \u00b7 36 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-07",
-   "lastEvent": "2026-12-05",
+   "lastEvent": "2026-12-07",
    "controlChanges": 6,
-   "governanceExecutions": 35,
+   "governanceExecutions": 36,
    "window": {
     "days": 90,
     "from": "2026-09-08"
@@ -794,8 +794,8 @@
      "label": "Ownership voting",
      "type": "aragon-voting",
      "since": "2026-10-28",
-     "events": 35,
-     "last": "2026-12-05"
+     "events": 36,
+     "last": "2026-12-07"
     },
     {
      "address": "0xBCfF8B0b9419b9A88c44546519b1e909cF330399",
@@ -815,6 +815,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-07",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1536 executed",
+     "tx": "https://etherscan.io/tx/0xeac5d655c5280325ec1c588e9eb62c0a677d85f58ca9441b915168676fd77311"
+    },
     {
      "date": "2026-12-05",
      "label": "Curve Ownership voting",
@@ -886,14 +894,6 @@
      "kind": "governance execution",
      "message": "Aragon vote 1529 executed",
      "tx": "https://etherscan.io/tx/0x54f8f1a1a6200e512223a492f29defab4f82eb2d0c0d1ae81d355ec6678d667b"
-    },
-    {
-     "date": "2026-11-26",
-     "label": "Curve Ownership voting",
-     "event": "ExecuteVote",
-     "kind": "governance execution",
-     "message": "Aragon vote 1528 executed",
-     "tx": "https://etherscan.io/tx/0xc14e1b2237d9b3399e01b991c711f8f8404551fad3d52354a458d0606f7cb04c"
     }
    ],
    "system": "curve-dao",
