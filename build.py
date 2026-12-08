@@ -871,6 +871,51 @@ def render_digests(rows: list[dict], today: str | None = None, states: dict | No
 # ---- blog (reputation funnel; posts are hand-authored HTML bodies) ----
 BLOG_POSTS = [
     {
+        "slug": "safe-modules-beside-the-threshold",
+        "title": "The door beside the threshold: what a Safe module can do without the signers",
+        "date": "2026-12-08",
+        "desc": "Five of the 24 multisigs I watch have a module enabled: an address the Safe takes orders from without asking its signers. What a module is, what a guard is, four questions to ask, and how to check any Safe yourself.",
+        "body": """
+<p>&ldquo;5 of 9&rdquo; is the number everyone quotes about a multisig. It says how many signers must agree before the Safe does anything. It is true for one door.</p>
+<p>A Safe has a second door. A <strong>module</strong> is an address the Safe has agreed to take orders from, in practice a contract. When an enabled module calls <code>execTransactionFromModule</code>, the Safe executes that call without collecting a single signature. The threshold is not consulted. The source of Safe 1.3.0 describes the function in one line: it &ldquo;allows a Module to execute a Safe transaction without any further confirmations&rdquo;.</p>
+<p>That is a feature, not a flaw. Spending limits, role-based permissions and recovery paths are built as modules. But it means the threshold describes a Safe only as far as its modules allow. The <a href="reading-a-signer-rotation.html">last note</a> was about who holds the keys. This one is about what can act without them.</p>
+
+<h2>What I see on the Safes I watch</h2>
+<p>I watch 24 multisigs that sit in the control path of DeFi protocols, on Ethereum, Arbitrum and Base. Read from chain state on 8 December 2026:</p>
+<ul>
+<li><strong>5 of the 24</strong> have at least one module enabled. One has three, one has two, three have one.</li>
+<li>That is eight enabled modules and seven distinct contracts: one is enabled on two Safes. <strong>That shared one is an upgradeable proxy</strong>, so the code that can act without the signers can itself be replaced by whoever controls the proxy.</li>
+<li>None of the eight is a plain key.</li>
+<li><strong>1 of the 24</strong> has a transaction guard: code that runs on each transaction the signers approve and can refuse it.</li>
+</ul>
+<p>I am not naming them, and none of this is a finding. A module can be narrow and well reviewed. The point is only that for five of these 24, &ldquo;N of M&rdquo; is not the whole answer to &ldquo;who can move this Safe?&rdquo;.</p>
+
+<h2>Four questions to ask about any Safe</h2>
+<p><strong>1. Is any module enabled?</strong> The Safe will tell you. An empty list means the threshold really is the only door.</p>
+<p><strong>2. What is the module?</strong> A contract with fixed code is one thing. A proxy is another: then the question moves to who can upgrade it. If the module has an owner, that owner is now part of the Safe's control path.</p>
+<p><strong>3. What can it do?</strong> On the Safe versions I read for this note (1.3.0 and 1.4.1; all five Safes above run 1.3.0), the Safe checks one thing about a module call: that the caller is an enabled module. Any other limit is in the module's code. A module that can only pay one address a capped amount is very different from one that forwards any call, and only its code says which it is.</p>
+<p><strong>4. Is there a guard?</strong> A guard does the opposite of a module: it cannot act, but it can stop a transaction the signers approved. Whoever chose the guard's code chose what the signers are allowed to do.</p>
+
+<h2>Check one yourself</h2>
+<p>The module list is one call. The first argument is the list's fixed starting point, the second is how many to return:</p>
+<pre>cast call &lt;safe&gt; "getModulesPaginated(address,uint256)(address[],address)" 0x0000000000000000000000000000000000000001 10 --rpc-url &lt;rpc&gt;</pre>
+<p>A Safe with no module answers <code>[]</code>. To read the modules, the guard, the threshold and the signers together, and follow each module to whoever controls it:</p>
+<pre>pip install ownerwatch
+ownerwatch probe --rpc &lt;rpc&gt; &lt;safe&gt;</pre>
+<p>On one of the five Safes above it prints this (addresses and the threshold removed):</p>
+<pre>0x&hellip;: safe  safe N-of-M  modules=0x&hellip;
+    ! Safe module 0x&hellip; (contract) can execute without the signers</pre>
+<p>Where a guard is set, it adds a line saying the guard runs on every Safe transaction and can revert any of them. The lines after that are the module itself: its owner if it has one, and its implementation if it is a proxy.</p>
+
+<h2>Watching for a change</h2>
+<p>On a Safe that already exists, enabling a module takes a Safe transaction, so the signers agreed to it once. (A module can also be put in place when the Safe is created.) The Safe logs each step: <code>EnabledModule</code>, <code>DisabledModule</code>, <code>ChangedGuard</code>. After that, every action a module takes is logged as <code>ExecutionFromModuleSuccess</code>, or <code>ExecutionFromModuleFailure</code> when the call it made failed.</p>
+<p>Those events are worth an alert on any Safe you depend on. A threshold that never changes can sit beside a module list that does.</p>
+
+<h2>If you want the full map</h2>
+<p>The tool is free and MIT-licensed, and everything above can be reproduced with it. If you would rather have the whole control surface of a deployment read for you &mdash; every owner, admin, role holder, Safe signer, module and timelock role, each privileged power proven by simulation at a pinned block &mdash; <a href="https://github.com/imal1ice/ownerwatch/blob/main/docs/one-time-review.md">that is the review I do</a>.</p>
+"""
+    },
+    {
         "slug": "reading-a-signer-rotation",
         "title": "Six multisigs changed their signers in November. Here is how to read that.",
         "date": "2026-12-03",
