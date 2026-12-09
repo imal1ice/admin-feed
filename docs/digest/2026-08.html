@@ -25,6 +25,10 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 </div>
 <h2>Who changed their keys</h2>
 <p>None of the watched Safes changed a signer or its threshold in August 2026.</p>
+<h2>What ran without the signers</h2>
+<p>A module enabled on a Safe executes without collecting signatures: the threshold does not apply to it. In August 2026, 25 of the 108 executed actions counted above were carried out by a module (<code>ExecutionFromModuleSuccess</code>), on 1 watched Safe.</p>
+<p>No watched Safe enabled or disabled a module, or changed its transaction guard, in August 2026 (<code>EnabledModule</code>, <code>DisabledModule</code>, <code>ChangedGuard</code>).</p>
+<p>A module acting is ordinary: it is how automation on a Safe works. It is counted here because &ldquo;N of M&rdquo; does not describe it. More in <a href="../blog/safe-modules-beside-the-threshold.html">the door beside the threshold</a>.</p>
 <h2>Cancelled before it ran</h2>
 <p>No watched timelock or governor recorded a cancellation in August 2026.</p>
 <h2>Where the activity was</h2><table><tr><th>Control contract</th><th>Chain</th><th class="n">Events</th></tr>

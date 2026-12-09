@@ -98,6 +98,31 @@ class Digest(unittest.TestCase):
         self.assertIn("October 2026: 1 events", page)
         self.assertIn('<a href="2026-11.html">November 2026</a>', out["digest/index.html"])
 
+    def test_what_ran_without_the_signers_is_its_own_line(self):
+        """A module executes without the Safe's signers. The digest says how many of the executed actions were module
+        executions and on how many Safes, and lists any module or guard that was enabled, disabled or changed."""
+        safe = dict(contract="0x" + "5a" * 20, label="Treasury <Safe>", source="Safe", severity="high")
+        other = dict(contract="0x" + "6b" * 20, label="Ops Safe", source="Safe", severity="high")
+        rows = self.rows() + [
+            alert(ts="2026-10-07T10:00:00Z", event="ExecutionFromModuleSuccess", **safe),
+            alert(ts="2026-11-10T10:00:00Z", event="ExecutionFromModuleSuccess", **safe),
+            alert(ts="2026-11-11T10:00:00Z", event="ExecutionFromModuleSuccess", **safe),
+            alert(ts="2026-11-12T10:00:00Z", event="ExecutionFromModuleSuccess", **other),
+            alert(ts="2026-11-13T10:00:00Z", event="ExecutionFromModuleFailure", **other),
+            alert(ts="2026-11-14T10:00:00Z", event="EnabledModule", tx_hash="0x" + "03" * 32, **other),
+        ]
+        d = build.digest_data(rows, "2026-11")
+        self.assertEqual((d["moduleExecutions"], d["moduleExecutionSafes"], d["moduleFailures"]), (3, 2, 1))
+        self.assertEqual([(c["event"], c["label"]) for c in d["moduleChanges"]], [("EnabledModule", "Ops Safe")])
+        self.assertEqual(d["totals"]["executed"], 4)                             # the three are inside the executed count
+        page = build.render_digests(rows, today="2026-12-01")["digest/2026-11.html"]
+        self.assertIn("3 of the 4 executed actions counted above were carried out by a module", page)
+        self.assertIn("on 2 watched Safes. (October 2026: 1.) 1 module call failed", page)
+        self.assertIn("<b>Ops Safe</b> (ethereum): <code>EnabledModule</code>", page)
+        quiet = build.render_digests(self.rows(), today="2026-12-01")["digest/2026-11.html"]
+        self.assertIn("No module executed on a watched Safe in November 2026", quiet)
+        self.assertIn("No watched Safe enabled or disabled a module, or changed its transaction guard, in November 2026", quiet)
+
     def test_threshold_and_owner_count_are_shown_when_read_and_left_out_when_not(self):
         rows = self.rows()
         safe, block = "0x" + "5a" * 20, 5

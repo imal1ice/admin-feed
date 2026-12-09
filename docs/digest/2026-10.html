@@ -31,6 +31,10 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 <li>2026-10-29 &middot; <b>Curve Emergency DAO (Safe)</b> (ethereum): 2 signers added, 2 signers removed; 5 of 9 before and after (<a href="https://etherscan.io/tx/0x3083723f8647cf70b47dc18880ec2980bfb6bae0211f3ffc27f7bd7f44ef199f">transaction</a>)</li>
 <li>2026-10-30 &middot; <b>Lido Reseal committee (Safe)</b> (ethereum): 1 signer added, 1 signer removed; 5 of 6 before and after (<a href="https://etherscan.io/tx/0x55a55d9ed600f6bc8e6af298a8c9ca2483ae0df54b7cc37138d35d61124f3d4c">transaction</a>)</li>
 </ul><p>These are ordinary Safe <code>AddedOwner</code>, <code>RemovedOwner</code> and <code>ChangedThreshold</code> events, public the moment they land. Listing one is not a comment on it: signers change for ordinary reasons. The point of listing them is that someone reads them. A line without &ldquo;threshold changed&rdquo; means that transaction emitted no <code>ChangedThreshold</code> event. &ldquo;5 of 9&rdquo; is the Safe's threshold and number of owners, read from chain state at the block before the change and at the block of the change.</p>
+<h2>What ran without the signers</h2>
+<p>A module enabled on a Safe executes without collecting signatures: the threshold does not apply to it. In October 2026, 34 of the 116 executed actions counted above were carried out by a module (<code>ExecutionFromModuleSuccess</code>), on 1 watched Safe. (September 2026: 28.)</p>
+<p>No watched Safe enabled or disabled a module, or changed its transaction guard, in October 2026 (<code>EnabledModule</code>, <code>DisabledModule</code>, <code>ChangedGuard</code>).</p>
+<p>A module acting is ordinary: it is how automation on a Safe works. It is counted here because &ldquo;N of M&rdquo; does not describe it. More in <a href="../blog/safe-modules-beside-the-threshold.html">the door beside the threshold</a>.</p>
 <h2>Cancelled before it ran</h2>
 <ul>
 <li>2026-10-07 &middot; <b>Compound Governor Bravo (proxy)</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0xf9eac8a21e3666c0c959468534e1aba20c98e49ae8883e5fabec2218fe939738">transaction</a>)</li>

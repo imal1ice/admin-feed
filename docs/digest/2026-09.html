@@ -29,6 +29,10 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 <li>2026-09-10 &middot; <b>Balancer Treasury (Safe)</b> (ethereum): 1 signer added, 1 signer removed; 5 of 7 before and after (<a href="https://etherscan.io/tx/0x844dc5560546fed29e07476e98561bc244c969738656ef7f25f1dba80b5fe3eb">transaction</a>)</li>
 <li>2026-09-22 &middot; <b>Morpho Owner Safe</b> (ethereum): 1 signer added, threshold changed; 5 of 9 before, 6 of 10 after (<a href="https://etherscan.io/tx/0xd7aae02089e6fe87453318fc49195d09f268c4fe7aaeb341228b7bc0870d4c1b">transaction</a>)</li>
 </ul><p>These are ordinary Safe <code>AddedOwner</code>, <code>RemovedOwner</code> and <code>ChangedThreshold</code> events, public the moment they land. Listing one is not a comment on it: signers change for ordinary reasons. The point of listing them is that someone reads them. A line without &ldquo;threshold changed&rdquo; means that transaction emitted no <code>ChangedThreshold</code> event. &ldquo;5 of 9&rdquo; is the Safe's threshold and number of owners, read from chain state at the block before the change and at the block of the change.</p>
+<h2>What ran without the signers</h2>
+<p>A module enabled on a Safe executes without collecting signatures: the threshold does not apply to it. In September 2026, 28 of the 115 executed actions counted above were carried out by a module (<code>ExecutionFromModuleSuccess</code>), on 1 watched Safe. (August 2026: 25.)</p>
+<p>No watched Safe enabled or disabled a module, or changed its transaction guard, in September 2026 (<code>EnabledModule</code>, <code>DisabledModule</code>, <code>ChangedGuard</code>).</p>
+<p>A module acting is ordinary: it is how automation on a Safe works. It is counted here because &ldquo;N of M&rdquo; does not describe it. More in <a href="../blog/safe-modules-beside-the-threshold.html">the door beside the threshold</a>.</p>
 <h2>Cancelled before it ran</h2>
 <ul>
 <li>2026-09-05 &middot; <b>Compound Governor Bravo (proxy)</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0x3afc732d6f43982ae5f950133bb2a94e3b949793dea9330d3e3bc1bca3cb97a0">transaction</a>)</li>

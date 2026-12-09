@@ -552,6 +552,7 @@ WATCHLIST = ROOT / "ownerwatch.yaml"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 # What each count means, by event name. One proposal can appear in several classes over its life (created, queued,
 # executed), so these count events, not proposals.
+MODULE_CHANGE_EVENTS = ("EnabledModule", "DisabledModule", "ChangedGuard")
 DIGEST_CLASSES = {
     "signerChanges": ("owner or threshold events on multisigs", {"AddedOwner", "RemovedOwner", "ChangedThreshold"}),
     "executed": ("privileged actions executed", {"ExecuteTransaction", "CallExecuted", "PayloadExecuted", "ProposalExecuted", "ExecuteVote",
@@ -676,6 +677,9 @@ def digest_data(rows: list[dict], month: str, states: dict | None = None) -> dic
             c["before"] = {"threshold": st["before"][0], "owners": st["before"][1]}
             c["after"] = {"threshold": st["after"][0], "owners": st["after"][1]}
     by_contract = collections.Counter((r.get("label", ""), r.get("chain", ""), r.get("contract", "")) for r in rs)
+    # what ran on a Safe without its signers, and any change to what can: a module's executions, and modules or guards
+    # enabled, disabled or replaced. The executions are also inside totals["executed"]; this says how many of them.
+    by_module = [r for r in rs if r.get("event") == "ExecutionFromModuleSuccess"]
     return {
         "month": month, "title": f"DeFi admin activity: {month_name(month)}", "url": f"{SITE}digest/{month}.html",
         "source": SITE, "watchedAddresses": watched_addresses(),
@@ -683,6 +687,11 @@ def digest_data(rows: list[dict], month: str, states: dict | None = None) -> dic
         "safesWithSignerChanges": len({(c["chain"], c["address"]) for c in changes.values()}),
         "signerChangeTransactions": len(changes),
         "signerChanges": list(changes.values()),
+        "moduleExecutions": len(by_module),
+        "moduleExecutionSafes": len({(r.get("chain", ""), r.get("contract", "")) for r in by_module}),
+        "moduleFailures": sum(1 for r in rs if r.get("event") == "ExecutionFromModuleFailure"),
+        "moduleChanges": [{"date": r["ts"][:10], "label": r.get("label", ""), "chain": r.get("chain", ""), "event": r.get("event", ""),
+                           "tx": tx_url(r)} for r in rs if r.get("event") in MODULE_CHANGE_EVENTS],
         "cancelled": [{"date": r["ts"][:10], "label": r.get("label", ""), "chain": r.get("chain", ""), "event": r.get("event", ""),
                        "tx": tx_url(r)} for r in rs if r.get("event") in DIGEST_CLASSES["cancelled"][1]],
         "byChain": dict(collections.Counter(r.get("chain", "") for r in rs).most_common()),
@@ -771,6 +780,30 @@ def render_digest(d: dict, prev: dict | None, nxt: str | None) -> str:
                    "read from chain state at the block before the change and at the block of the change.</p>")
     else:
         out.append(f"<p>None of the watched Safes changed a signer or its threshold in {month_name(month)}.</p>")
+
+    out.append("<h2>What ran without the signers</h2>")
+    n, k = d["moduleExecutions"], d["moduleExecutionSafes"]
+    before = f' ({month_name(prev["month"])}: {prev["moduleExecutions"]}.)' if prev else ""
+    if n:
+        out.append(f'<p>A module enabled on a Safe executes without collecting signatures: the threshold does not apply to it. '
+                   f'In {month_name(month)}, {n} of the {t["executed"]} executed actions counted above were carried out by a module '
+                   f'(<code>ExecutionFromModuleSuccess</code>), on {_plural(k, "watched Safe")}.{before}'
+                   + (f' {_plural(d["moduleFailures"], "module call")} failed (<code>ExecutionFromModuleFailure</code>).' if d["moduleFailures"] else "")
+                   + "</p>")
+    else:
+        out.append(f"<p>No module executed on a watched Safe in {month_name(month)}: every executed action counted above went through "
+                   f"signers, a timelock or a vote.{before}</p>")
+    if d["moduleChanges"]:
+        out.append("<p>Changes to what can act without the signers, or stop them:</p><ul>")
+        for c in d["moduleChanges"]:
+            link = f' (<a href="{e(c["tx"])}">transaction</a>)' if c["tx"] else ""
+            out.append(f'<li>{e(c["date"])} &middot; <b>{e(c["label"])}</b> ({e(c["chain"])}): <code>{e(c["event"])}</code>{link}</li>')
+        out.append("</ul>")
+    else:
+        out.append(f"<p>No watched Safe enabled or disabled a module, or changed its transaction guard, in {month_name(month)} "
+                   "(<code>EnabledModule</code>, <code>DisabledModule</code>, <code>ChangedGuard</code>).</p>")
+    out.append('<p>A module acting is ordinary: it is how automation on a Safe works. It is counted here because &ldquo;N of M&rdquo; '
+               'does not describe it. More in <a href="../blog/safe-modules-beside-the-threshold.html">the door beside the threshold</a>.</p>')
 
     out.append("<h2>Cancelled before it ran</h2>")
     if d["cancelled"]:

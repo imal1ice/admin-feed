@@ -34,6 +34,10 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 <li>2026-11-26 &middot; <b>Compound Community multisig (Safe)</b> (ethereum): 1 signer removed; 5 of 12 before, 5 of 11 after (<a href="https://etherscan.io/tx/0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e">transaction</a>)</li>
 <li>2026-11-28 &middot; <b>Euler DAO multisig (Safe)</b> (ethereum): 4 signers added, 5 signers removed; 4 of 8 before, 4 of 7 after (<a href="https://etherscan.io/tx/0xacba2d2ed400466bdc59606a84fe2ebe1cdac1e4727531fbcecf122edf1a1904">transaction</a>)</li>
 </ul><p>These are ordinary Safe <code>AddedOwner</code>, <code>RemovedOwner</code> and <code>ChangedThreshold</code> events, public the moment they land. Listing one is not a comment on it: signers change for ordinary reasons. The point of listing them is that someone reads them. A line without &ldquo;threshold changed&rdquo; means that transaction emitted no <code>ChangedThreshold</code> event. &ldquo;5 of 9&rdquo; is the Safe's threshold and number of owners, read from chain state at the block before the change and at the block of the change.</p>
+<h2>What ran without the signers</h2>
+<p>A module enabled on a Safe executes without collecting signatures: the threshold does not apply to it. In November 2026, 12 of the 92 executed actions counted above were carried out by a module (<code>ExecutionFromModuleSuccess</code>), on 1 watched Safe. (October 2026: 34.)</p>
+<p>No watched Safe enabled or disabled a module, or changed its transaction guard, in November 2026 (<code>EnabledModule</code>, <code>DisabledModule</code>, <code>ChangedGuard</code>).</p>
+<p>A module acting is ordinary: it is how automation on a Safe works. It is counted here because &ldquo;N of M&rdquo; does not describe it. More in <a href="../blog/safe-modules-beside-the-threshold.html">the door beside the threshold</a>.</p>
 <h2>Cancelled before it ran</h2>
 <ul>
 <li>2026-11-27 &middot; <b>Aave Governance V3</b> (ethereum): <code>ProposalCanceled</code> (<a href="https://etherscan.io/tx/0xf91695e78b6f8ec0764db69d4628d50c134fc86bbb65b201734f392459127dd3">transaction</a>)</li>
