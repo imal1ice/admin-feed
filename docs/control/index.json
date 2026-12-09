@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T09:54:02Z",
+ "generated": "2026-12-09T14:48:12Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -778,12 +778,12 @@
   "curve": {
    "name": "Curve DAO",
    "source": "https://docs.curve.finance/user/deployments",
-   "value": "6 control changes \u00b7 40 governance executions in 90 days",
+   "value": "6 control changes \u00b7 42 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-09",
-   "lastEvent": "2026-12-08",
+   "lastEvent": "2026-12-09",
    "controlChanges": 6,
-   "governanceExecutions": 40,
+   "governanceExecutions": 42,
    "window": {
     "days": 90,
     "from": "2026-09-10"
@@ -794,8 +794,8 @@
      "label": "Ownership voting",
      "type": "aragon-voting",
      "since": "2026-10-28",
-     "events": 40,
-     "last": "2026-12-08"
+     "events": 42,
+     "last": "2026-12-09"
     },
     {
      "address": "0xBCfF8B0b9419b9A88c44546519b1e909cF330399",
@@ -815,6 +815,22 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-09",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1542 executed",
+     "tx": "https://etherscan.io/tx/0x51a5ef985919716a97355e52497758253f1273bb7066f9fb613448a3b567c5ab"
+    },
+    {
+     "date": "2026-12-09",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1541 executed",
+     "tx": "https://etherscan.io/tx/0x5b2f793c55fe8ace03756547c33792d8736a493105d1170b03751e5f5c5c5c40"
+    },
     {
      "date": "2026-12-08",
      "label": "Curve Ownership voting",
@@ -878,22 +894,6 @@
      "kind": "control change",
      "message": "Safe owner removed 0x8a7dbC2824AcaC4d272289a33b255C3F1f3cdf32",
      "tx": "https://etherscan.io/tx/0xc4047f394d8110bfde95883b49a41ba03b58fd2fd4c313794039e47c9775c526"
-    },
-    {
-     "date": "2026-12-03",
-     "label": "Curve Emergency DAO (Safe)",
-     "event": "AddedOwner",
-     "kind": "control change",
-     "message": "Safe owner added 0x87D47a0c57E287a19Ba1040101B2E9877EDea64a",
-     "tx": "https://etherscan.io/tx/0xc4047f394d8110bfde95883b49a41ba03b58fd2fd4c313794039e47c9775c526"
-    },
-    {
-     "date": "2026-12-02",
-     "label": "Curve Ownership voting",
-     "event": "ExecuteVote",
-     "kind": "governance execution",
-     "message": "Aragon vote 1531 executed",
-     "tx": "https://etherscan.io/tx/0x19b3586cee372c275e57c03d6b10a9c8fd1b0b86cefa0ef3abdeb733a65e30da"
     }
    ],
    "system": "curve-dao",
