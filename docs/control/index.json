@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T23:31:42Z",
+ "generated": "2026-12-15T17:05:41Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -8,13 +8,13 @@
    "source": "https://github.com/bgd-labs/aave-address-book/blob/main/src/GovernanceV3Ethereum.sol",
    "value": "12 control changes \u00b7 23 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-14",
    "controlChanges": 12,
    "governanceExecutions": 23,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -156,13 +156,13 @@
    "source": "https://github.com/bgd-labs/aave-address-book/blob/main/src/GovernanceV3Ethereum.sol",
    "value": "12 control changes \u00b7 23 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-14",
    "controlChanges": 12,
    "governanceExecutions": 23,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -304,13 +304,13 @@
    "source": "https://docs.balancer.fi/concepts/governance/",
    "value": "0 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": null,
    "controlChanges": 0,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -347,13 +347,13 @@
    "source": "https://docs.balancer.fi/concepts/governance/",
    "value": "0 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": null,
    "controlChanges": 0,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -390,13 +390,13 @@
    "source": "https://docs.compound.xyz/governance/",
    "value": "4 control changes \u00b7 17 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-11-26",
    "controlChanges": 4,
    "governanceExecutions": 17,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -514,13 +514,13 @@
    "source": "https://docs.compound.xyz/governance/",
    "value": "4 control changes \u00b7 17 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-11-26",
    "controlChanges": 4,
    "governanceExecutions": 17,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -638,13 +638,13 @@
    "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core",
    "value": "21 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-14",
    "controlChanges": 21,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -744,15 +744,15 @@
   "curve": {
    "name": "Curve DAO",
    "source": "https://docs.curve.finance/user/deployments",
-   "value": "6 control changes \u00b7 42 governance executions in 90 days",
+   "value": "6 control changes \u00b7 43 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
-   "lastEvent": "2026-12-09",
+   "updatedAt": "2026-12-15",
+   "lastEvent": "2026-12-15",
    "controlChanges": 6,
-   "governanceExecutions": 42,
+   "governanceExecutions": 43,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -760,8 +760,8 @@
      "label": "Ownership voting",
      "type": "aragon-voting",
      "since": "2026-10-28",
-     "events": 42,
-     "last": "2026-12-09"
+     "events": 43,
+     "last": "2026-12-15"
     },
     {
      "address": "0xBCfF8B0b9419b9A88c44546519b1e909cF330399",
@@ -781,6 +781,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-15",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1543 executed",
+     "tx": "https://etherscan.io/tx/0xee8c99c78cd77a3912b6e742f45758dd9771675c2e827ef9e26c9700009eafbc"
+    },
     {
      "date": "2026-12-09",
      "label": "Curve Ownership voting",
@@ -852,14 +860,6 @@
      "kind": "governance execution",
      "message": "Aragon vote 1534 executed",
      "tx": "https://etherscan.io/tx/0xd562397bff30d41de3ad9e28bcfc686c3c5e2f73a6a70558969cb5c83b40800c"
-    },
-    {
-     "date": "2026-12-03",
-     "label": "Curve Emergency DAO (Safe)",
-     "event": "RemovedOwner",
-     "kind": "control change",
-     "message": "Safe owner removed 0x8a7dbC2824AcaC4d272289a33b255C3F1f3cdf32",
-     "tx": "https://etherscan.io/tx/0xc4047f394d8110bfde95883b49a41ba03b58fd2fd4c313794039e47c9775c526"
     }
    ],
    "system": "curve-dao",
@@ -870,13 +870,13 @@
    "source": "https://github.com/euler-xyz/euler-interfaces/blob/master/addresses/1/GovernorAddresses.json",
    "value": "11 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-02",
    "controlChanges": 11,
    "governanceExecutions": 1,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -994,13 +994,13 @@
    "source": "https://github.com/Instadapp/fluid-contracts-public/blob/main/deployments/deployments.md",
    "value": "0 control changes \u00b7 5 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-07",
    "controlChanges": 0,
    "governanceExecutions": 5,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1110,13 +1110,13 @@
    "source": "https://etherscan.io/address/0x523dA3a8961E4dD4f6206DBf7E6c749f51796bb3",
    "value": "2 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-10-23",
    "controlChanges": 2,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1154,13 +1154,13 @@
    "source": "https://docs.lido.fi/deployed-contracts/",
    "value": "8 control changes \u00b7 3 governance executions in 90 days",
    "note": "Executions are counted when Lido's Emergency Protected Timelock executes a proposal; the Aragon vote that submitted it is not counted again.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-02",
    "controlChanges": 8,
    "governanceExecutions": 3,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1310,13 +1310,13 @@
    "source": "https://docs.morpho.org/developers/contracts/addresses/",
    "value": "2 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-09-22",
    "controlChanges": 2,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1362,13 +1362,13 @@
    "source": "https://etherscan.io/address/0x111111125421cA6dc452d289314280a0f8842A65",
    "value": "0 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": null,
    "controlChanges": 0,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1389,13 +1389,13 @@
    "source": "https://github.com/pendle-finance/pendle-core-v2-public/blob/main/deployments/1-core.json",
    "value": "0 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": null,
    "controlChanges": 0,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1432,13 +1432,13 @@
    "source": "https://docs.rocketpool.net/overview/contracts-integrations",
    "value": "0 control changes \u00b7 3 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-03",
    "controlChanges": 0,
    "governanceExecutions": 3,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1524,13 +1524,13 @@
    "source": "https://github.com/sparkdotfi/spark-address-registry/blob/master/src/Ethereum.sol",
    "value": "0 control changes \u00b7 6 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-12-09",
    "controlChanges": 0,
    "governanceExecutions": 6,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1632,13 +1632,13 @@
    "source": "https://developers.uniswap.org/docs/ecosystem/governance/technical-reference",
    "value": "0 control changes \u00b7 2 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-10-05",
    "controlChanges": 0,
    "governanceExecutions": 2,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1748,13 +1748,13 @@
    "source": "https://developers.uniswap.org/docs/ecosystem/governance/technical-reference",
    "value": "0 control changes \u00b7 2 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-10-05",
    "controlChanges": 0,
    "governanceExecutions": 2,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1864,13 +1864,13 @@
    "source": "https://developers.uniswap.org/docs/ecosystem/governance/technical-reference",
    "value": "0 control changes \u00b7 2 governance executions in 90 days",
    "note": null,
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-10-05",
    "controlChanges": 0,
    "governanceExecutions": 2,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -1980,13 +1980,13 @@
    "source": "https://github.com/yearn/yearn-devdocs/blob/master/src/ethereum/constants.ts",
    "value": "4 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-11-16",
    "controlChanges": 4,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
@@ -2048,13 +2048,13 @@
    "source": "https://github.com/0xProject/0x-settler",
    "value": "10 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
-   "updatedAt": "2026-12-14",
+   "updatedAt": "2026-12-15",
    "lastEvent": "2026-11-24",
    "controlChanges": 10,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
-    "from": "2026-09-15"
+    "from": "2026-09-16"
    },
    "contracts": [
     {
