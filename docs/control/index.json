@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T07:20:34Z",
+ "generated": "2026-12-17T14:40:15Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -1630,12 +1630,12 @@
   "uniswap-v2": {
    "name": "Uniswap governance",
    "source": "https://developers.uniswap.org/docs/ecosystem/governance/technical-reference",
-   "value": "0 control changes \u00b7 2 governance executions in 90 days",
+   "value": "0 control changes \u00b7 5 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-17",
-   "lastEvent": "2026-10-05",
+   "lastEvent": "2026-12-17",
    "controlChanges": 0,
-   "governanceExecutions": 2,
+   "governanceExecutions": 5,
    "window": {
     "days": 90,
     "from": "2026-09-18"
@@ -1646,98 +1646,98 @@
      "label": "Timelock",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 9,
-     "last": "2026-10-05"
+     "events": 26,
+     "last": "2026-12-17"
     },
     {
      "address": "0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
      "label": "Governor Bravo",
      "type": "governor",
      "since": "2026-10-28",
-     "events": 2,
-     "last": "2026-10-05"
+     "events": 5,
+     "last": "2026-12-17"
     }
    ],
    "recent": [
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1AC1181fc4e4F877963680587AEAa2C90D7EbB95 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x9CF951E3F74B644e621b36Ca9cea147a78D4c39f value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xF94B553F3602a03931e5D10CaB343C0968D793e3 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xf931a81D18B1766d15695ffc7c1920a62b7e710a value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xdC40a14d9abd6F410226f1E6de71aE03441ca506 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f value 10020000000000000 sig '' = createRetryableTicket(to=0x630e9CaC0ffF557Bd3A01DAa111ed253c771Bcc0, l2CallValue=0, maxSubmissionCost=10000000000000000, excessFeeRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, callValueRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, gasLimit=200000, maxFeePerGas=100000000, data=0x8544d33a000000000000000000000000000000000000000000000000000000000000004000000\u2026) [0x679b6ded, verified via implementation]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
      "label": "Uniswap Governor Bravo",
      "event": "ProposalExecuted",
      "kind": "governance execution",
-     "message": "proposal 101 executed",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "proposal 105 executed",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x5B453493D2328E7F747eb2e66446eFe707728be7 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "timelock tx executed: target 0x89A5D5bF00a27D55c02951E49078a5C5771051dB value 0 sig '' = setPolicy(newPolicy=0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB) [0x7d4163d3, verified]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0xb8274eFADB953FE9ae052D481a3FC5B6A3ceD703 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "timelock tx executed: target 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f value 10020000000000000 sig '' = createRetryableTicket(to=0x6b3C04567CC62fc5D6AB8D50f1bc1Dee161eb2Cc, l2CallValue=0, maxSubmissionCost=10000000000000000, excessFeeRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, callValueRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, gasLimit=200000, maxFeePerGas=100000000, data=0x7d4163d3000000000000000000000000edc9e34066cbea0ce9876f7e96e341ab6565be91) [0x679b6ded, verified via implementation]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0xb8274eFADB953FE9ae052D481a3FC5B6A3ceD703 value 0 sig '' = setIsSentinel(account=0x2745513325d4Ce5724e5B6Fb663356C427AfdeCc, newIsSentinel=False) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig '' = setIsSentinel(account=0x4Ff315B873d6e5Ad8ff7fF3e17D340862762cc2f, newIsSentinel=True) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig '' = setIsSentinel(account=0xc63A00De30AeB5666a8aC3478a4D119D38058c7E, newIsSentinel=False) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Governor Bravo",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 102 executed",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x7597C40Fd3df66b750C14ad4D90524e247499011 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x6569925Aac77D6B8Bb085F31F9828ff80D5a0c44 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
+     "message": "timelock tx executed: target 0x866E82a600A1414e583f7F13623F1aC5d58b0Afa value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     }
    ],
    "system": "uniswap-governance",
@@ -1746,12 +1746,12 @@
   "uniswap-v3": {
    "name": "Uniswap governance",
    "source": "https://developers.uniswap.org/docs/ecosystem/governance/technical-reference",
-   "value": "0 control changes \u00b7 2 governance executions in 90 days",
+   "value": "0 control changes \u00b7 5 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-17",
-   "lastEvent": "2026-10-05",
+   "lastEvent": "2026-12-17",
    "controlChanges": 0,
-   "governanceExecutions": 2,
+   "governanceExecutions": 5,
    "window": {
     "days": 90,
     "from": "2026-09-18"
@@ -1762,98 +1762,98 @@
      "label": "Timelock",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 9,
-     "last": "2026-10-05"
+     "events": 26,
+     "last": "2026-12-17"
     },
     {
      "address": "0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
      "label": "Governor Bravo",
      "type": "governor",
      "since": "2026-10-28",
-     "events": 2,
-     "last": "2026-10-05"
+     "events": 5,
+     "last": "2026-12-17"
     }
    ],
    "recent": [
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1AC1181fc4e4F877963680587AEAa2C90D7EbB95 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x9CF951E3F74B644e621b36Ca9cea147a78D4c39f value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xF94B553F3602a03931e5D10CaB343C0968D793e3 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xf931a81D18B1766d15695ffc7c1920a62b7e710a value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xdC40a14d9abd6F410226f1E6de71aE03441ca506 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f value 10020000000000000 sig '' = createRetryableTicket(to=0x630e9CaC0ffF557Bd3A01DAa111ed253c771Bcc0, l2CallValue=0, maxSubmissionCost=10000000000000000, excessFeeRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, callValueRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, gasLimit=200000, maxFeePerGas=100000000, data=0x8544d33a000000000000000000000000000000000000000000000000000000000000004000000\u2026) [0x679b6ded, verified via implementation]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
      "label": "Uniswap Governor Bravo",
      "event": "ProposalExecuted",
      "kind": "governance execution",
-     "message": "proposal 101 executed",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "proposal 105 executed",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x5B453493D2328E7F747eb2e66446eFe707728be7 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "timelock tx executed: target 0x89A5D5bF00a27D55c02951E49078a5C5771051dB value 0 sig '' = setPolicy(newPolicy=0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB) [0x7d4163d3, verified]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0xb8274eFADB953FE9ae052D481a3FC5B6A3ceD703 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "timelock tx executed: target 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f value 10020000000000000 sig '' = createRetryableTicket(to=0x6b3C04567CC62fc5D6AB8D50f1bc1Dee161eb2Cc, l2CallValue=0, maxSubmissionCost=10000000000000000, excessFeeRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, callValueRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, gasLimit=200000, maxFeePerGas=100000000, data=0x7d4163d3000000000000000000000000edc9e34066cbea0ce9876f7e96e341ab6565be91) [0x679b6ded, verified via implementation]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0xb8274eFADB953FE9ae052D481a3FC5B6A3ceD703 value 0 sig '' = setIsSentinel(account=0x2745513325d4Ce5724e5B6Fb663356C427AfdeCc, newIsSentinel=False) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig '' = setIsSentinel(account=0x4Ff315B873d6e5Ad8ff7fF3e17D340862762cc2f, newIsSentinel=True) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig '' = setIsSentinel(account=0xc63A00De30AeB5666a8aC3478a4D119D38058c7E, newIsSentinel=False) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Governor Bravo",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 102 executed",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x7597C40Fd3df66b750C14ad4D90524e247499011 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x6569925Aac77D6B8Bb085F31F9828ff80D5a0c44 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
+     "message": "timelock tx executed: target 0x866E82a600A1414e583f7F13623F1aC5d58b0Afa value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     }
    ],
    "system": "uniswap-governance",
@@ -1862,12 +1862,12 @@
   "uniswap-v4": {
    "name": "Uniswap governance",
    "source": "https://developers.uniswap.org/docs/ecosystem/governance/technical-reference",
-   "value": "0 control changes \u00b7 2 governance executions in 90 days",
+   "value": "0 control changes \u00b7 5 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-17",
-   "lastEvent": "2026-10-05",
+   "lastEvent": "2026-12-17",
    "controlChanges": 0,
-   "governanceExecutions": 2,
+   "governanceExecutions": 5,
    "window": {
     "days": 90,
     "from": "2026-09-18"
@@ -1878,98 +1878,98 @@
      "label": "Timelock",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 9,
-     "last": "2026-10-05"
+     "events": 26,
+     "last": "2026-12-17"
     },
     {
      "address": "0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
      "label": "Governor Bravo",
      "type": "governor",
      "since": "2026-10-28",
-     "events": 2,
-     "last": "2026-10-05"
+     "events": 5,
+     "last": "2026-12-17"
     }
    ],
    "recent": [
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1AC1181fc4e4F877963680587AEAa2C90D7EbB95 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x9CF951E3F74B644e621b36Ca9cea147a78D4c39f value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xF94B553F3602a03931e5D10CaB343C0968D793e3 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xf931a81D18B1766d15695ffc7c1920a62b7e710a value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0xdC40a14d9abd6F410226f1E6de71aE03441ca506 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "Uniswap Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f value 10020000000000000 sig '' = createRetryableTicket(to=0x630e9CaC0ffF557Bd3A01DAa111ed253c771Bcc0, l2CallValue=0, maxSubmissionCost=10000000000000000, excessFeeRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, callValueRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, gasLimit=200000, maxFeePerGas=100000000, data=0x8544d33a000000000000000000000000000000000000000000000000000000000000004000000\u2026) [0x679b6ded, verified via implementation]",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
+    },
+    {
+     "date": "2026-12-17",
      "label": "Uniswap Governor Bravo",
      "event": "ProposalExecuted",
      "kind": "governance execution",
-     "message": "proposal 101 executed",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "proposal 105 executed",
+     "tx": "https://etherscan.io/tx/0x022d095cae53f135ba366e557d4d7ab3c16fae83338a9a257ba53c1f37fd6697"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x5B453493D2328E7F747eb2e66446eFe707728be7 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "timelock tx executed: target 0x89A5D5bF00a27D55c02951E49078a5C5771051dB value 0 sig '' = setPolicy(newPolicy=0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB) [0x7d4163d3, verified]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0xb8274eFADB953FE9ae052D481a3FC5B6A3ceD703 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
+     "message": "timelock tx executed: target 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f value 10020000000000000 sig '' = createRetryableTicket(to=0x6b3C04567CC62fc5D6AB8D50f1bc1Dee161eb2Cc, l2CallValue=0, maxSubmissionCost=10000000000000000, excessFeeRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, callValueRefundAddress=0x2BAD8182C09F50c8318d769245beA52C32Be46CD, gasLimit=200000, maxFeePerGas=100000000, data=0x7d4163d3000000000000000000000000edc9e34066cbea0ce9876f7e96e341ab6565be91) [0x679b6ded, verified via implementation]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     },
     {
-     "date": "2026-10-05",
+     "date": "2026-12-17",
      "label": "Uniswap Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0xb8274eFADB953FE9ae052D481a3FC5B6A3ceD703 value 0 sig '' = setIsSentinel(account=0x2745513325d4Ce5724e5B6Fb663356C427AfdeCc, newIsSentinel=False) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig '' = setIsSentinel(account=0x4Ff315B873d6e5Ad8ff7fF3e17D340862762cc2f, newIsSentinel=True) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x98D2b241DA14c5dd848812708Eb8A1F3c5512f9d value 0 sig '' = setIsSentinel(account=0xc63A00De30AeB5666a8aC3478a4D119D38058c7E, newIsSentinel=False) [0x920ed706, verified]",
-     "tx": "https://etherscan.io/tx/0x8bc11fde94843cb64421e4358b28143bc3445211e6a34ba2984e34c3302ec670"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Governor Bravo",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 102 executed",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x7597C40Fd3df66b750C14ad4D90524e247499011 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
-    },
-    {
-     "date": "2026-10-05",
-     "label": "Uniswap Timelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x6569925Aac77D6B8Bb085F31F9828ff80D5a0c44 value 0 sig ''",
-     "tx": "https://etherscan.io/tx/0xc3b82a4721717315ce420f5c5f422934e4f662f170da7bb70cc5aad337a34dc4"
+     "message": "timelock tx executed: target 0x866E82a600A1414e583f7F13623F1aC5d58b0Afa value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
+     "tx": "https://etherscan.io/tx/0xdefbb8b116ec0e85297cd964a096ab60521c803748effa3a7f28a35af5120ead"
     }
    ],
    "system": "uniswap-governance",
