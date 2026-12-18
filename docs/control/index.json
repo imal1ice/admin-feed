@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T20:33:39Z",
+ "generated": "2026-12-18T23:55:22Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -2046,11 +2046,11 @@
   "zerox": {
    "name": "0x Settler",
    "source": "https://github.com/0xProject/0x-settler",
-   "value": "10 control changes in 90 days",
+   "value": "11 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
    "updatedAt": "2026-12-18",
-   "lastEvent": "2026-11-24",
-   "controlChanges": 10,
+   "lastEvent": "2026-12-18",
+   "controlChanges": 11,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
@@ -2062,11 +2062,19 @@
      "label": "Settler deployer",
      "type": "holder",
      "since": "2026-10-28",
-     "events": 10,
-     "last": "2026-11-24"
+     "events": 11,
+     "last": "2026-12-18"
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-18",
+     "label": "0x Settler deployer",
+     "event": "Deployed",
+     "kind": "control change",
+     "message": "new code deployed for feature 5 (nonce 10) at 0xcAab44593759e990c2de23a088aBa32b068Df852",
+     "tx": "https://etherscan.io/tx/0xd3575f6765d12bf599e47191261742faa0384f9e820ebeb078355e335fb376f8"
+    },
     {
      "date": "2026-11-24",
      "label": "0x Settler deployer",
@@ -2138,14 +2146,6 @@
      "kind": "control change",
      "message": "new code deployed for feature 3 (nonce 19) at 0xEcc95D4bf74782c60009D5f645ADc75828A8F550",
      "tx": "https://etherscan.io/tx/0xf06ebc37cf4607c9de7264dc57decf7e33b9bf70d746f155be2ba486f50a96b1"
-    },
-    {
-     "date": "2026-10-09",
-     "label": "0x Settler deployer",
-     "event": "Deployed",
-     "kind": "control change",
-     "message": "new code deployed for feature 2 (nonce 20) at 0x0cEf320d0c5793ade37964E2661a033771e53cd5",
-     "tx": "https://etherscan.io/tx/0x260f0be56842f7c4ffb6f88346aa2516eb97904749e9cea23748717b474c32e9"
     }
    ],
    "system": "zerox-settler",
