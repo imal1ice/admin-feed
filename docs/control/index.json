@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T01:35:08Z",
+ "generated": "2026-12-21T07:56:29Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -388,11 +388,11 @@
   "compound-v2": {
    "name": "Compound governance",
    "source": "https://docs.compound.xyz/governance/",
-   "value": "5 control changes \u00b7 18 governance executions in 90 days",
+   "value": "6 control changes \u00b7 18 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-21",
-   "lastEvent": "2026-12-18",
-   "controlChanges": 5,
+   "lastEvent": "2026-12-21",
+   "controlChanges": 6,
    "governanceExecutions": 18,
    "window": {
     "days": 90,
@@ -404,8 +404,8 @@
      "label": "Timelock",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 31,
-     "last": "2026-12-18"
+     "events": 32,
+     "last": "2026-12-21"
     },
     {
      "address": "0x309a862bbC1A00e45506cB8A802D1ff10004c8C0",
@@ -425,6 +425,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-21",
+     "label": "Compound Timelock",
+     "event": "NewAdmin",
+     "kind": "control change",
+     "message": "timelock admin changed to 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1",
+     "tx": "https://etherscan.io/tx/0x506e761925c3a82e56ee2844965398ec4bf0d9d4ea5312597da80c0f53f964d9"
+    },
     {
      "date": "2026-12-18",
      "label": "Compound Timelock",
@@ -496,14 +504,6 @@
      "kind": "control change",
      "message": "Safe owner removed 0xa1bB2061FEbaF91738f104a19073C84589B92b53",
      "tx": "https://etherscan.io/tx/0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e"
-    },
-    {
-     "date": "2026-11-26",
-     "label": "Compound Community multisig (Safe)",
-     "event": "AddedOwner",
-     "kind": "control change",
-     "message": "Safe owner added 0x4E2f2eA6D7Ac6651C60A825d31E025FABd283799",
-     "tx": "https://etherscan.io/tx/0xebebbd0c16b38d25f59c52eececfaf1652a7dc179709b28bff0815dfc962efa2"
     }
    ],
    "system": "compound-governance",
@@ -512,11 +512,11 @@
   "compound-v3": {
    "name": "Compound governance",
    "source": "https://docs.compound.xyz/governance/",
-   "value": "5 control changes \u00b7 18 governance executions in 90 days",
+   "value": "6 control changes \u00b7 18 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-21",
-   "lastEvent": "2026-12-18",
-   "controlChanges": 5,
+   "lastEvent": "2026-12-21",
+   "controlChanges": 6,
    "governanceExecutions": 18,
    "window": {
     "days": 90,
@@ -528,8 +528,8 @@
      "label": "Timelock",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 31,
-     "last": "2026-12-18"
+     "events": 32,
+     "last": "2026-12-21"
     },
     {
      "address": "0x309a862bbC1A00e45506cB8A802D1ff10004c8C0",
@@ -549,6 +549,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-21",
+     "label": "Compound Timelock",
+     "event": "NewAdmin",
+     "kind": "control change",
+     "message": "timelock admin changed to 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1",
+     "tx": "https://etherscan.io/tx/0x506e761925c3a82e56ee2844965398ec4bf0d9d4ea5312597da80c0f53f964d9"
+    },
     {
      "date": "2026-12-18",
      "label": "Compound Timelock",
@@ -620,14 +628,6 @@
      "kind": "control change",
      "message": "Safe owner removed 0xa1bB2061FEbaF91738f104a19073C84589B92b53",
      "tx": "https://etherscan.io/tx/0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e"
-    },
-    {
-     "date": "2026-11-26",
-     "label": "Compound Community multisig (Safe)",
-     "event": "AddedOwner",
-     "kind": "control change",
-     "message": "Safe owner added 0x4E2f2eA6D7Ac6651C60A825d31E025FABd283799",
-     "tx": "https://etherscan.io/tx/0xebebbd0c16b38d25f59c52eececfaf1652a7dc179709b28bff0815dfc962efa2"
     }
    ],
    "system": "compound-governance",
