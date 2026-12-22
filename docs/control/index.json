@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T15:01:29Z",
+ "generated": "2026-12-22T20:52:42Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -744,12 +744,12 @@
   "curve": {
    "name": "Curve DAO",
    "source": "https://docs.curve.finance/user/deployments",
-   "value": "6 control changes \u00b7 41 governance executions in 90 days",
+   "value": "6 control changes \u00b7 42 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-22",
-   "lastEvent": "2026-12-21",
+   "lastEvent": "2026-12-22",
    "controlChanges": 6,
-   "governanceExecutions": 41,
+   "governanceExecutions": 42,
    "window": {
     "days": 90,
     "from": "2026-09-23"
@@ -760,8 +760,8 @@
      "label": "Ownership voting",
      "type": "aragon-voting",
      "since": "2026-10-28",
-     "events": 41,
-     "last": "2026-12-21"
+     "events": 42,
+     "last": "2026-12-22"
     },
     {
      "address": "0xBCfF8B0b9419b9A88c44546519b1e909cF330399",
@@ -781,6 +781,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-22",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1544 executed",
+     "tx": "https://etherscan.io/tx/0x5c013ae2aa6672598385d9efd73906144fd798b2a0893eb3a1cce648010fe1e0"
+    },
     {
      "date": "2026-12-21",
      "label": "Curve Ownership voting",
@@ -852,14 +860,6 @@
      "kind": "governance execution",
      "message": "Aragon vote 1536 executed",
      "tx": "https://etherscan.io/tx/0xeac5d655c5280325ec1c588e9eb62c0a677d85f58ca9441b915168676fd77311"
-    },
-    {
-     "date": "2026-12-05",
-     "label": "Curve Ownership voting",
-     "event": "ExecuteVote",
-     "kind": "governance execution",
-     "message": "Aragon vote 1535 executed",
-     "tx": "https://etherscan.io/tx/0x5ee2426b92fc9a81843ebf542502d4c6a4aa6438710cd5f8a0463712ed7b3494"
     }
    ],
    "system": "curve-dao",
@@ -992,12 +992,12 @@
   "fluid": {
    "name": "Fluid governance",
    "source": "https://github.com/Instadapp/fluid-contracts-public/blob/main/deployments/deployments.md",
-   "value": "0 control changes \u00b7 5 governance executions in 90 days",
+   "value": "0 control changes \u00b7 6 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-22",
-   "lastEvent": "2026-12-07",
+   "lastEvent": "2026-12-22",
    "controlChanges": 0,
-   "governanceExecutions": 5,
+   "governanceExecutions": 6,
    "window": {
     "days": 90,
     "from": "2026-09-23"
@@ -1008,19 +1008,35 @@
      "label": "InstaTimelock",
      "type": "timelock",
      "since": "2026-10-28",
-     "events": 5,
-     "last": "2026-12-07"
+     "events": 6,
+     "last": "2026-12-22"
     },
     {
      "address": "0x0204Cd037B2ec03605CFdFe482D8e257C765fA1B",
      "label": "Governor",
      "type": "governor",
      "since": "2026-10-28",
-     "events": 5,
-     "last": "2026-12-07"
+     "events": 6,
+     "last": "2026-12-22"
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-22",
+     "label": "Fluid InstaTimelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x2386DC45AdDed673317eF068992F19421B481F4c value 0 sig 'executePayload(address,string,bytes)' = executePayload(0xfa42631eb0aa7a5d0a51452e22c71dc803080b7f, execute(), 0x)",
+     "tx": "https://etherscan.io/tx/0xb53c06ccf0c1501ef3a8a8e04c03f8ce2339b09a5ad8cc42356ef4e8098d85df"
+    },
+    {
+     "date": "2026-12-22",
+     "label": "Fluid Governor",
+     "event": "ProposalExecuted",
+     "kind": "governance execution",
+     "message": "proposal 145 executed",
+     "tx": "https://etherscan.io/tx/0xb53c06ccf0c1501ef3a8a8e04c03f8ce2339b09a5ad8cc42356ef4e8098d85df"
+    },
     {
      "date": "2026-12-07",
      "label": "Fluid InstaTimelock",
@@ -1084,22 +1100,6 @@
      "kind": "governance execution",
      "message": "proposal 141 executed",
      "tx": "https://etherscan.io/tx/0x35bf7e506faecb057a3432f54fd6468cd6874f1ba6c78bf9fc5180f70fdcbaf1"
-    },
-    {
-     "date": "2026-09-26",
-     "label": "Fluid InstaTimelock",
-     "event": "ExecuteTransaction",
-     "kind": "governance execution",
-     "message": "timelock tx executed: target 0x2386DC45AdDed673317eF068992F19421B481F4c value 0 sig 'executePayload(address,string,bytes)' = executePayload(0x5aa925ccb417656dcc03d06adb37088d0dccb31b, execute(), 0x)",
-     "tx": "https://etherscan.io/tx/0xa21b5547fb79dba5ca5398aca783c76dde38cc7a2e6edc3383c74709c0a6d67c"
-    },
-    {
-     "date": "2026-09-26",
-     "label": "Fluid Governor",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 140 executed",
-     "tx": "https://etherscan.io/tx/0xa21b5547fb79dba5ca5398aca783c76dde38cc7a2e6edc3383c74709c0a6d67c"
     }
    ],
    "system": "fluid-governance",
