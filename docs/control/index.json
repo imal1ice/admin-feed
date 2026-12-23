@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-23T15:49:39Z",
+ "generated": "2026-12-23T21:21:18Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
   "aave-v3": {
    "name": "Aave Governance V3",
    "source": "https://github.com/bgd-labs/aave-address-book/blob/main/src/GovernanceV3Ethereum.sol",
-   "value": "12 control changes \u00b7 25 governance executions in 90 days",
+   "value": "12 control changes \u00b7 29 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-23",
-   "lastEvent": "2026-12-16",
+   "lastEvent": "2026-12-23",
    "controlChanges": 12,
-   "governanceExecutions": 25,
+   "governanceExecutions": 29,
    "window": {
     "days": 90,
     "from": "2026-09-24"
@@ -22,8 +22,8 @@
      "label": "Payloads Controller",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 25,
-     "last": "2026-12-16"
+     "events": 29,
+     "last": "2026-12-23"
     },
     {
      "address": "0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7",
@@ -67,6 +67,38 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 522 executed",
+     "tx": "https://etherscan.io/tx/0x80328f828a35370df5e0cfa77c508545d518518efe7087f2cbb6bd6546ac61ad"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 521 executed",
+     "tx": "https://etherscan.io/tx/0xb37dc717dc6503af37ab0416eaca501cb2a63c07ec74c27c5864b7cce49e1ae8"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 520 executed",
+     "tx": "https://etherscan.io/tx/0x321289bbf5cc822f0ac37514efa31d931813fbb1c653aac383aa1a5cf7c8f99c"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 519 executed",
+     "tx": "https://etherscan.io/tx/0x541ce6804181146ef211d8b3fe2acf389d7eeb8d82ba8a2d6f73292d7f9bac1b"
+    },
     {
      "date": "2026-12-16",
      "label": "Aave Payloads Controller (proxy)",
@@ -114,38 +146,6 @@
      "kind": "governance execution",
      "message": "Aave payload 511 executed",
      "tx": "https://etherscan.io/tx/0xdbe33e0da1b6a8f547690455d434ff0e94c46417b229017176071210402640f2"
-    },
-    {
-     "date": "2026-12-08",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 509 executed",
-     "tx": "https://etherscan.io/tx/0xfd9c1120accaf8dc462d13e1bd35c1b3fec5aab8bf389c45f2b568ae0f63c2f5"
-    },
-    {
-     "date": "2026-12-05",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 506 executed",
-     "tx": "https://etherscan.io/tx/0x00ef5791bc081303ded8de8bba271fc9c1361429617f717642293d54c11feae9"
-    },
-    {
-     "date": "2026-12-05",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 505 executed",
-     "tx": "https://etherscan.io/tx/0x33435df4406db4e198c7c442df8b52c602cb389d016a09da2c7c5bf765df3ca7"
-    },
-    {
-     "date": "2026-12-05",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 504 executed",
-     "tx": "https://etherscan.io/tx/0xb98a162981e3acd85e403244588a8358e744fcbbece804068c3cf82edbfcfe8b"
     }
    ],
    "system": "aave-governance-v3",
@@ -154,12 +154,12 @@
   "aave-v4": {
    "name": "Aave Governance V3",
    "source": "https://github.com/bgd-labs/aave-address-book/blob/main/src/GovernanceV3Ethereum.sol",
-   "value": "12 control changes \u00b7 25 governance executions in 90 days",
+   "value": "12 control changes \u00b7 29 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-23",
-   "lastEvent": "2026-12-16",
+   "lastEvent": "2026-12-23",
    "controlChanges": 12,
-   "governanceExecutions": 25,
+   "governanceExecutions": 29,
    "window": {
     "days": 90,
     "from": "2026-09-24"
@@ -170,8 +170,8 @@
      "label": "Payloads Controller",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 25,
-     "last": "2026-12-16"
+     "events": 29,
+     "last": "2026-12-23"
     },
     {
      "address": "0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7",
@@ -215,6 +215,38 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 522 executed",
+     "tx": "https://etherscan.io/tx/0x80328f828a35370df5e0cfa77c508545d518518efe7087f2cbb6bd6546ac61ad"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 521 executed",
+     "tx": "https://etherscan.io/tx/0xb37dc717dc6503af37ab0416eaca501cb2a63c07ec74c27c5864b7cce49e1ae8"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 520 executed",
+     "tx": "https://etherscan.io/tx/0x321289bbf5cc822f0ac37514efa31d931813fbb1c653aac383aa1a5cf7c8f99c"
+    },
+    {
+     "date": "2026-12-23",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 519 executed",
+     "tx": "https://etherscan.io/tx/0x541ce6804181146ef211d8b3fe2acf389d7eeb8d82ba8a2d6f73292d7f9bac1b"
+    },
     {
      "date": "2026-12-16",
      "label": "Aave Payloads Controller (proxy)",
@@ -262,38 +294,6 @@
      "kind": "governance execution",
      "message": "Aave payload 511 executed",
      "tx": "https://etherscan.io/tx/0xdbe33e0da1b6a8f547690455d434ff0e94c46417b229017176071210402640f2"
-    },
-    {
-     "date": "2026-12-08",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 509 executed",
-     "tx": "https://etherscan.io/tx/0xfd9c1120accaf8dc462d13e1bd35c1b3fec5aab8bf389c45f2b568ae0f63c2f5"
-    },
-    {
-     "date": "2026-12-05",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 506 executed",
-     "tx": "https://etherscan.io/tx/0x00ef5791bc081303ded8de8bba271fc9c1361429617f717642293d54c11feae9"
-    },
-    {
-     "date": "2026-12-05",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 505 executed",
-     "tx": "https://etherscan.io/tx/0x33435df4406db4e198c7c442df8b52c602cb389d016a09da2c7c5bf765df3ca7"
-    },
-    {
-     "date": "2026-12-05",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 504 executed",
-     "tx": "https://etherscan.io/tx/0xb98a162981e3acd85e403244588a8358e744fcbbece804068c3cf82edbfcfe8b"
     }
    ],
    "system": "aave-governance-v3",
