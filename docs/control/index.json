@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T16:37:25Z",
+ "generated": "2026-12-25T21:38:53Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -1505,12 +1505,12 @@
   "spark": {
    "name": "Sky governance (Spark spells)",
    "source": "https://github.com/sparkdotfi/spark-address-registry/blob/master/src/Ethereum.sol",
-   "value": "0 control changes \u00b7 6 governance executions in 90 days",
+   "value": "0 control changes \u00b7 7 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-25",
-   "lastEvent": "2026-12-09",
+   "lastEvent": "2026-12-25",
    "controlChanges": 0,
-   "governanceExecutions": 6,
+   "governanceExecutions": 7,
    "window": {
     "days": 90,
     "from": "2026-09-26"
@@ -1521,8 +1521,8 @@
      "label": "Sky governance pause (MCD_PAUSE)",
      "type": "timelock",
      "since": "2026-10-28",
-     "events": 6,
-     "last": "2026-12-09"
+     "events": 7,
+     "last": "2026-12-25"
     },
     {
      "address": "0x929d9A1435662357F54AdcF64DcEE4d6b867a6f9",
@@ -1558,6 +1558,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-25",
+     "label": "Sky/Spark Sky governance pause (MCD_PAUSE)",
+     "event": "SpellExecuted",
+     "kind": "governance execution",
+     "message": "spell 0x61385003011Df1E4DeB3707d56bD9Ba795e8f815 executed",
+     "tx": "https://etherscan.io/tx/0x8529108849c6c38151f07571c555bc1b828ea74e31625b1470c8ea0b9df6083a"
+    },
     {
      "date": "2026-12-09",
      "label": "Sky/Spark Sky governance pause (MCD_PAUSE)",
