@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T09:03:31Z",
+ "generated": "2026-12-25T16:37:25Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -1152,12 +1152,12 @@
   "lido": {
    "name": "Lido DAO",
    "source": "https://docs.lido.fi/deployed-contracts/",
-   "value": "8 control changes \u00b7 2 governance executions in 90 days",
+   "value": "8 control changes \u00b7 3 governance executions in 90 days",
    "note": "Executions are counted when Lido's Emergency Protected Timelock executes a proposal; the Aragon vote that submitted it is not counted again.",
    "updatedAt": "2026-12-25",
-   "lastEvent": "2026-12-02",
+   "lastEvent": "2026-12-25",
    "controlChanges": 8,
-   "governanceExecutions": 2,
+   "governanceExecutions": 3,
    "window": {
     "days": 90,
     "from": "2026-09-26"
@@ -1168,8 +1168,8 @@
      "label": "Emergency Protected Timelock",
      "type": "timelock",
      "since": "2026-10-28",
-     "events": 2,
-     "last": "2026-11-27"
+     "events": 3,
+     "last": "2026-12-25"
     },
     {
      "address": "0xC1db28B3301331277e307FDCfF8DE28242A4486E",
@@ -1221,6 +1221,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-25",
+     "label": "Lido Emergency Protected Timelock",
+     "event": "ProposalExecuted",
+     "kind": "governance execution",
+     "message": "timelock proposal 17 executed",
+     "tx": "https://etherscan.io/tx/0x3c8169c511c98cec06274de3b9b663614d56b3b4c444e6401fbe194f6b95f8c6"
+    },
     {
      "date": "2026-12-02",
      "label": "Lido Reseal committee (Safe)",
@@ -1292,14 +1300,6 @@
      "kind": "control change",
      "message": "Safe owner added 0xC80C089d5151A7456aaeb116174CB5A8EcC94fF9",
      "tx": "https://etherscan.io/tx/0x55a55d9ed600f6bc8e6af298a8c9ca2483ae0df54b7cc37138d35d61124f3d4c"
-    },
-    {
-     "date": "2026-10-23",
-     "label": "Lido Emergency Protected Timelock",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "timelock proposal 15 executed",
-     "tx": "https://etherscan.io/tx/0x59a768998d7ab2271285a08b4d498813c0de61e69525703e3b50e67d191b3bf8"
     }
    ],
    "system": "lido-dao",
