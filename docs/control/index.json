@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-27T16:39:51Z",
+ "generated": "2026-12-27T21:03:34Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
   "aave-v3": {
    "name": "Aave Governance V3",
    "source": "https://github.com/bgd-labs/aave-address-book/blob/main/src/GovernanceV3Ethereum.sol",
-   "value": "12 control changes \u00b7 29 governance executions in 90 days",
+   "value": "12 control changes \u00b7 30 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-27",
-   "lastEvent": "2026-12-23",
+   "lastEvent": "2026-12-27",
    "controlChanges": 12,
-   "governanceExecutions": 29,
+   "governanceExecutions": 30,
    "window": {
     "days": 90,
     "from": "2026-09-28"
@@ -22,8 +22,8 @@
      "label": "Payloads Controller",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 29,
-     "last": "2026-12-23"
+     "events": 30,
+     "last": "2026-12-27"
     },
     {
      "address": "0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7",
@@ -67,6 +67,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-27",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 525 executed",
+     "tx": "https://etherscan.io/tx/0xfd589cd8726913ff7e597c2b3b7bdf5803b9cad4d8996650272bbc0a7002a28c"
+    },
     {
      "date": "2026-12-23",
      "label": "Aave Payloads Controller (proxy)",
@@ -138,14 +146,6 @@
      "kind": "governance execution",
      "message": "Aave payload 512 executed",
      "tx": "https://etherscan.io/tx/0x32769fc9825fbed20887eb30dfc81b6075db77565842a5b298a2a8bd508bd19a"
-    },
-    {
-     "date": "2026-12-16",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 513 executed",
-     "tx": "https://etherscan.io/tx/0x6a10649cc40564dea9904619f6d86a1ce36f16ed044ecc2c8b8b16143637fd68"
     }
    ],
    "system": "aave-governance-v3",
@@ -154,12 +154,12 @@
   "aave-v4": {
    "name": "Aave Governance V3",
    "source": "https://github.com/bgd-labs/aave-address-book/blob/main/src/GovernanceV3Ethereum.sol",
-   "value": "12 control changes \u00b7 29 governance executions in 90 days",
+   "value": "12 control changes \u00b7 30 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-27",
-   "lastEvent": "2026-12-23",
+   "lastEvent": "2026-12-27",
    "controlChanges": 12,
-   "governanceExecutions": 29,
+   "governanceExecutions": 30,
    "window": {
     "days": 90,
     "from": "2026-09-28"
@@ -170,8 +170,8 @@
      "label": "Payloads Controller",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 29,
-     "last": "2026-12-23"
+     "events": 30,
+     "last": "2026-12-27"
     },
     {
      "address": "0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7",
@@ -215,6 +215,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-27",
+     "label": "Aave Payloads Controller (proxy)",
+     "event": "PayloadExecuted",
+     "kind": "governance execution",
+     "message": "Aave payload 525 executed",
+     "tx": "https://etherscan.io/tx/0xfd589cd8726913ff7e597c2b3b7bdf5803b9cad4d8996650272bbc0a7002a28c"
+    },
     {
      "date": "2026-12-23",
      "label": "Aave Payloads Controller (proxy)",
@@ -286,14 +294,6 @@
      "kind": "governance execution",
      "message": "Aave payload 512 executed",
      "tx": "https://etherscan.io/tx/0x32769fc9825fbed20887eb30dfc81b6075db77565842a5b298a2a8bd508bd19a"
-    },
-    {
-     "date": "2026-12-16",
-     "label": "Aave Payloads Controller (proxy)",
-     "event": "PayloadExecuted",
-     "kind": "governance execution",
-     "message": "Aave payload 513 executed",
-     "tx": "https://etherscan.io/tx/0x6a10649cc40564dea9904619f6d86a1ce36f16ed044ecc2c8b8b16143637fd68"
     }
    ],
    "system": "aave-governance-v3",
@@ -388,12 +388,12 @@
   "compound-v2": {
    "name": "Compound governance",
    "source": "https://docs.compound.xyz/governance/",
-   "value": "6 control changes \u00b7 16 governance executions in 90 days",
+   "value": "6 control changes \u00b7 17 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-27",
-   "lastEvent": "2026-12-21",
+   "lastEvent": "2026-12-27",
    "controlChanges": 6,
-   "governanceExecutions": 16,
+   "governanceExecutions": 17,
    "window": {
     "days": 90,
     "from": "2026-09-28"
@@ -404,8 +404,8 @@
      "label": "Timelock",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 30,
-     "last": "2026-12-21"
+     "events": 58,
+     "last": "2026-12-27"
     },
     {
      "address": "0x309a862bbC1A00e45506cB8A802D1ff10004c8C0",
@@ -426,84 +426,84 @@
    ],
    "recent": [
     {
-     "date": "2026-12-21",
-     "label": "Compound Timelock",
-     "event": "NewAdmin",
-     "kind": "control change",
-     "message": "timelock admin changed to 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1",
-     "tx": "https://etherscan.io/tx/0x506e761925c3a82e56ee2844965398ec4bf0d9d4ea5312597da80c0f53f964d9"
-    },
-    {
-     "date": "2026-12-18",
-     "label": "Compound Timelock",
-     "event": "NewPendingAdmin",
-     "kind": "control change",
-     "message": "timelock pending admin set to 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
-    },
-    {
-     "date": "2026-12-18",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x6d903f6003cca6255D85CcA4D3B5E5146dC33925 value 0 sig '' = setPendingAdmin(pendingAdmin_=0xefeD08b791423C7D7937507Cf840E86a7ddC11c1) [0x4dd18bf5, verified]",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'upgrade(address,address)' = upgrade(0x316f9708bb98af7da9c68c1c3b5e79039cd336e3, 0x6fb4d4872af841ee9e220cb616e4e59951546c49)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-12-18",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1 value 0 sig '' = scheduleBatch(targets=[0x6d903f6003cca6255D85CcA4D3B5E5146dC33925, 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1], values=[0, 0], payloads=[0x0e18b681, 0x64d623530000000000000000000000000000000000000000000000000000000000015180], predecessor=0x0000000000000000000000000000000000000000000000000000000000000000, salt=0x944f236f3a8331d3a7f1f382b1a0ee457d168d53d830bd3feec8a26a3a920691, delay=172800) [0x8f2a0bb0, verified]",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
+     "message": "timelock tx executed: target 0x316f9708bB98af7dA9c68C1C3b5e79039cD336E3 value 0 sig 'migrateAssetConfig(address[])' = migrateAssetConfig([0xc3d688b66703497daa19211eedff47f25384cdc3, 0x5d409e56d886231adaf00c8775665ad0f9897b56, 0x3afdc9bca9213a35503b077a6072f3d0d5ab0840, 0xe85dc543813b8c2cfeaac371517b925a166a9293, ... 2 more])",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-12-18",
-     "label": "Compound Governor Bravo (proxy)",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 629 executed",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
-    },
-    {
-     "date": "2026-11-26",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x866E82a600A1414e583f7F13623F1aC5d58b0Afa value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
-     "tx": "https://etherscan.io/tx/0x61eea28dd66414a1dfd8a899274a3017e5beb3e4c569fa52bf9e4f4b4eb2e2fe"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'upgrade(address,address)' = upgrade(0x316f9708bb98af7da9c68c1c3b5e79039cd336e3, 0x342c72e043afb92e2425b6fddb847ec1f4087097)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-11-26",
-     "label": "Compound Governor Bravo (proxy)",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 628 executed",
-     "tx": "https://etherscan.io/tx/0x61eea28dd66414a1dfd8a899274a3017e5beb3e4c569fa52bf9e4f4b4eb2e2fe"
-    },
-    {
-     "date": "2026-11-26",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x676A795fe6E43C17c668de16730c3F690FEB7120 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
-     "tx": "https://etherscan.io/tx/0x299d79354b10fac202d334408151c05c5a31c156241ae674117efedbc08e0c3c"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x316f9708bb98af7da9c68c1c3b5e79039cd336e3, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-11-26",
-     "label": "Compound Governor Bravo (proxy)",
-     "event": "ProposalExecuted",
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "proposal 627 executed",
-     "tx": "https://etherscan.io/tx/0x299d79354b10fac202d334408151c05c5a31c156241ae674117efedbc08e0c3c"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0xc3d688b66703497daa19211eedff47f25384cdc3, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-11-26",
-     "label": "Compound Community multisig (Safe)",
-     "event": "RemovedOwner",
-     "kind": "control change",
-     "message": "Safe owner removed 0xa1bB2061FEbaF91738f104a19073C84589B92b53",
-     "tx": "https://etherscan.io/tx/0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e"
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x5d409e56d886231adaf00c8775665ad0f9897b56, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x3afdc9bca9213a35503b077a6072f3d0d5ab0840, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0xe85dc543813b8c2cfeaac371517b925a166a9293, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0xa17581a9e3356d9a858b789d68b4d866e593ae94, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x3d0bb1ccab520a66e607822fc55bc921738fafe3, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     }
    ],
    "system": "compound-governance",
@@ -512,12 +512,12 @@
   "compound-v3": {
    "name": "Compound governance",
    "source": "https://docs.compound.xyz/governance/",
-   "value": "6 control changes \u00b7 16 governance executions in 90 days",
+   "value": "6 control changes \u00b7 17 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-27",
-   "lastEvent": "2026-12-21",
+   "lastEvent": "2026-12-27",
    "controlChanges": 6,
-   "governanceExecutions": 16,
+   "governanceExecutions": 17,
    "window": {
     "days": 90,
     "from": "2026-09-28"
@@ -528,8 +528,8 @@
      "label": "Timelock",
      "type": "timelock",
      "since": "2026-10-21",
-     "events": 30,
-     "last": "2026-12-21"
+     "events": 58,
+     "last": "2026-12-27"
     },
     {
      "address": "0x309a862bbC1A00e45506cB8A802D1ff10004c8C0",
@@ -550,84 +550,84 @@
    ],
    "recent": [
     {
-     "date": "2026-12-21",
-     "label": "Compound Timelock",
-     "event": "NewAdmin",
-     "kind": "control change",
-     "message": "timelock admin changed to 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1",
-     "tx": "https://etherscan.io/tx/0x506e761925c3a82e56ee2844965398ec4bf0d9d4ea5312597da80c0f53f964d9"
-    },
-    {
-     "date": "2026-12-18",
-     "label": "Compound Timelock",
-     "event": "NewPendingAdmin",
-     "kind": "control change",
-     "message": "timelock pending admin set to 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
-    },
-    {
-     "date": "2026-12-18",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x6d903f6003cca6255D85CcA4D3B5E5146dC33925 value 0 sig '' = setPendingAdmin(pendingAdmin_=0xefeD08b791423C7D7937507Cf840E86a7ddC11c1) [0x4dd18bf5, verified]",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'upgrade(address,address)' = upgrade(0x316f9708bb98af7da9c68c1c3b5e79039cd336e3, 0x6fb4d4872af841ee9e220cb616e4e59951546c49)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-12-18",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1 value 0 sig '' = scheduleBatch(targets=[0x6d903f6003cca6255D85CcA4D3B5E5146dC33925, 0xefeD08b791423C7D7937507Cf840E86a7ddC11c1], values=[0, 0], payloads=[0x0e18b681, 0x64d623530000000000000000000000000000000000000000000000000000000000015180], predecessor=0x0000000000000000000000000000000000000000000000000000000000000000, salt=0x944f236f3a8331d3a7f1f382b1a0ee457d168d53d830bd3feec8a26a3a920691, delay=172800) [0x8f2a0bb0, verified]",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
+     "message": "timelock tx executed: target 0x316f9708bB98af7dA9c68C1C3b5e79039cD336E3 value 0 sig 'migrateAssetConfig(address[])' = migrateAssetConfig([0xc3d688b66703497daa19211eedff47f25384cdc3, 0x5d409e56d886231adaf00c8775665ad0f9897b56, 0x3afdc9bca9213a35503b077a6072f3d0d5ab0840, 0xe85dc543813b8c2cfeaac371517b925a166a9293, ... 2 more])",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-12-18",
-     "label": "Compound Governor Bravo (proxy)",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 629 executed",
-     "tx": "https://etherscan.io/tx/0x76f6d88163850dd4bbf9d7418ba7488c8e5c58bc2560ccf5aeabc4224b271b40"
-    },
-    {
-     "date": "2026-11-26",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x866E82a600A1414e583f7F13623F1aC5d58b0Afa value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
-     "tx": "https://etherscan.io/tx/0x61eea28dd66414a1dfd8a899274a3017e5beb3e4c569fa52bf9e4f4b4eb2e2fe"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'upgrade(address,address)' = upgrade(0x316f9708bb98af7da9c68c1c3b5e79039cd336e3, 0x342c72e043afb92e2425b6fddb847ec1f4087097)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-11-26",
-     "label": "Compound Governor Bravo (proxy)",
-     "event": "ProposalExecuted",
-     "kind": "governance execution",
-     "message": "proposal 628 executed",
-     "tx": "https://etherscan.io/tx/0x61eea28dd66414a1dfd8a899274a3017e5beb3e4c569fa52bf9e4f4b4eb2e2fe"
-    },
-    {
-     "date": "2026-11-26",
+     "date": "2026-12-27",
      "label": "Compound Timelock",
      "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "timelock tx executed: target 0x676A795fe6E43C17c668de16730c3F690FEB7120 value 0 sig '' = sendMessage(address,bytes,uint32) [0x3dbb202b]",
-     "tx": "https://etherscan.io/tx/0x299d79354b10fac202d334408151c05c5a31c156241ae674117efedbc08e0c3c"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x316f9708bb98af7da9c68c1c3b5e79039cd336e3, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-11-26",
-     "label": "Compound Governor Bravo (proxy)",
-     "event": "ProposalExecuted",
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
      "kind": "governance execution",
-     "message": "proposal 627 executed",
-     "tx": "https://etherscan.io/tx/0x299d79354b10fac202d334408151c05c5a31c156241ae674117efedbc08e0c3c"
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0xc3d688b66703497daa19211eedff47f25384cdc3, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     },
     {
-     "date": "2026-11-26",
-     "label": "Compound Community multisig (Safe)",
-     "event": "RemovedOwner",
-     "kind": "control change",
-     "message": "Safe owner removed 0xa1bB2061FEbaF91738f104a19073C84589B92b53",
-     "tx": "https://etherscan.io/tx/0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e"
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x5d409e56d886231adaf00c8775665ad0f9897b56, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x3afdc9bca9213a35503b077a6072f3d0d5ab0840, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0xe85dc543813b8c2cfeaac371517b925a166a9293, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0xa17581a9e3356d9a858b789d68b4d866e593ae94, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
+    },
+    {
+     "date": "2026-12-27",
+     "label": "Compound Timelock",
+     "event": "ExecuteTransaction",
+     "kind": "governance execution",
+     "message": "timelock tx executed: target 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779 value 0 sig 'changeProxyAdmin(address,address)' = changeProxyAdmin(0x3d0bb1ccab520a66e607822fc55bc921738fafe3, 0x6eab7c2e26333037754c5eb53230cc15f2fa6ff0)",
+     "tx": "https://etherscan.io/tx/0x733163731fb657cf9d49416e0298a961d7e361afcc49b9ba3b469abe5e7b2b46"
     }
    ],
    "system": "compound-governance",
