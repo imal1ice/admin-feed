@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T08:10:28Z",
+ "generated": "2026-12-28T19:05:29Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -636,11 +636,11 @@
   "cowswap": {
    "name": "CoW DAO",
    "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core",
-   "value": "23 control changes in 90 days",
+   "value": "24 control changes in 90 days",
    "note": "Governed through Safes or acting contracts directly: a Safe transaction is not classified, so only control changes are counted.",
    "updatedAt": "2026-12-28",
-   "lastEvent": "2026-12-24",
-   "controlChanges": 23,
+   "lastEvent": "2026-12-28",
+   "controlChanges": 24,
    "governanceExecutions": 0,
    "window": {
     "days": 90,
@@ -652,11 +652,19 @@
      "label": "GPv2AllowListAuthentication",
      "type": "holder",
      "since": "2026-10-28",
-     "events": 23,
-     "last": "2026-12-24"
+     "events": 24,
+     "last": "2026-12-28"
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-28",
+     "label": "CoW GPv2AllowListAuthentication",
+     "event": "SolverAdded",
+     "kind": "control change",
+     "message": "solver added to the allow-list: 0x4F00ac7E6eb4492594504cBb5f397449c85A9eFE",
+     "tx": "https://etherscan.io/tx/0xb5b7ea8de580e322bce47f5f598d59227653d8a260d76daf51bc78d3291f4441"
+    },
     {
      "date": "2026-12-24",
      "label": "CoW GPv2AllowListAuthentication",
@@ -728,14 +736,6 @@
      "kind": "control change",
      "message": "solver removed from the allow-list: 0x0DC6672a7EDcc724310E5707C2094D70A6993eaF",
      "tx": "https://etherscan.io/tx/0x005728b9e4669cd73bf85b310be6d134e654ec45e37e2a98d7748e79b3267ee1"
-    },
-    {
-     "date": "2026-11-24",
-     "label": "CoW GPv2AllowListAuthentication",
-     "event": "SolverAdded",
-     "kind": "control change",
-     "message": "solver added to the allow-list: 0x0DC6672a7EDcc724310E5707C2094D70A6993eaF",
-     "tx": "https://etherscan.io/tx/0xd1c8c091d6cb792453a6d61e1e749af51d934ce8f1c4316815e7366704758de8"
     }
    ],
    "system": "cow-dao",
@@ -744,12 +744,12 @@
   "curve": {
    "name": "Curve DAO",
    "source": "https://docs.curve.finance/user/deployments",
-   "value": "6 control changes \u00b7 44 governance executions in 90 days",
+   "value": "6 control changes \u00b7 45 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-28",
-   "lastEvent": "2026-12-26",
+   "lastEvent": "2026-12-28",
    "controlChanges": 6,
-   "governanceExecutions": 44,
+   "governanceExecutions": 45,
    "window": {
     "days": 90,
     "from": "2026-09-29"
@@ -760,8 +760,8 @@
      "label": "Ownership voting",
      "type": "aragon-voting",
      "since": "2026-10-28",
-     "events": 44,
-     "last": "2026-12-26"
+     "events": 45,
+     "last": "2026-12-28"
     },
     {
      "address": "0xBCfF8B0b9419b9A88c44546519b1e909cF330399",
@@ -781,6 +781,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-28",
+     "label": "Curve Ownership voting",
+     "event": "ExecuteVote",
+     "kind": "governance execution",
+     "message": "Aragon vote 1549 executed",
+     "tx": "https://etherscan.io/tx/0xff4401a5671dad87371e70b4f6c14048562098e5d0c0965b40b32dbc082fe963"
+    },
     {
      "date": "2026-12-26",
      "label": "Curve Ownership voting",
@@ -852,14 +860,6 @@
      "kind": "governance execution",
      "message": "Aragon vote 1540 executed",
      "tx": "https://etherscan.io/tx/0xe8bdaf4881a79db0d7b1774dceadf20d1c9eeedc38bbd8d61b10ad7ac73583ce"
-    },
-    {
-     "date": "2026-12-07",
-     "label": "Curve Ownership voting",
-     "event": "ExecuteVote",
-     "kind": "governance execution",
-     "message": "Aragon vote 1539 executed",
-     "tx": "https://etherscan.io/tx/0x96aba695ab1c6a29fb93d05a01bc324f39259675cb9df4c10c96f3ac835d8438"
     }
    ],
    "system": "curve-dao",
