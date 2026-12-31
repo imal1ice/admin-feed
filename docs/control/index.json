@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T06:26:48Z",
+ "generated": "2026-12-31T14:55:58Z",
  "chain": "ethereum",
  "methodology": "https://imal1ice.github.io/admin-feed/control/methodology.html",
  "protocols": {
@@ -1413,12 +1413,12 @@
   "rocketpool": {
    "name": "Rocket Pool DAO",
    "source": "https://docs.rocketpool.net/overview/contracts-integrations",
-   "value": "0 control changes \u00b7 4 governance executions in 90 days",
+   "value": "0 control changes \u00b7 5 governance executions in 90 days",
    "note": null,
    "updatedAt": "2026-12-31",
-   "lastEvent": "2026-12-29",
+   "lastEvent": "2026-12-31",
    "controlChanges": 0,
-   "governanceExecutions": 4,
+   "governanceExecutions": 5,
    "window": {
     "days": 90,
     "from": "2026-10-02"
@@ -1461,8 +1461,8 @@
      "label": "rocketDAOProposal (oDAO and security council)",
      "type": "governor",
      "since": "2026-10-29",
-     "events": 3,
-     "last": "2026-12-03"
+     "events": 4,
+     "last": "2026-12-31"
     },
     {
      "address": "0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10",
@@ -1474,6 +1474,14 @@
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-31",
+     "label": "Rocket Pool DAO proposals (oDAO, security council)",
+     "event": "ProposalExecuted",
+     "kind": "governance execution",
+     "message": "Rocket Pool DAO proposal 36 executed by 0x751683968FD078341C48B90bC657d6bAbc2339F7",
+     "tx": "https://etherscan.io/tx/0xd757cf1d2b0e4668b6916373d4bb1ade570365975141fcdf46a8bae497bb9ea7"
+    },
     {
      "date": "2026-12-29",
      "label": "Rocket Pool protocol DAO proposals",
